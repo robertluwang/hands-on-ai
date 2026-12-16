@@ -256,7 +256,7 @@ The built-in adapter code shows:
 
 ## 9. Snapshot of this machine (15 Dec 2026)
 
-- Binary: `/Users/aslf/.opencode/bin/opencode`, `opencode v2.5.1` (serve mode: `opencode serve --service`)
+- Binary: `/Users/oldhorse/.opencode/bin/opencode`, `opencode v2.5.1` (serve mode: `opencode serve --service`)
 - Global config: `~/.config/opencode/opencode.json`
   - model `opencode/deepseek-v4.1-flash-free`
   - no `websearch` block
