@@ -28,8 +28,8 @@ Not established: exactly how DSH attached that tool to the request. After pinnin
 
 | Term | Meaning |
 |---|---|
-| **Profile** | One config folder per client under `C:\Users\<user>\.dsh\profiles\`. Desktop app = `desktop`, web UI = `web`, terminal UI = `pi-tui`. Plugins and settings are **per profile**. |
-| **Shared credentials** | `C:\Users\<user>\.dsh\.credentials.yaml` is shared by all profiles. API keys are stored there as named references, for example `OPENROUTER_API_KEY` and `TAVILY_API_KEY`. |
+| **Profile** | One config folder per client under `C:\Users\oldorse\.dsh\profiles\`. Desktop app = `desktop`, web UI = `web`, terminal UI = `pi-tui`. Plugins and settings are **per profile**. |
+| **Shared credentials** | `C:\Users\oldhorse\.dsh\.credentials.yaml` is shared by all profiles. API keys are stored there as named references, for example `OPENROUTER_API_KEY` and `TAVILY_API_KEY`. |
 | **`openrouter/free`** | OpenRouter's free router. It picks a currently available free model, so the model changes between requests (seen: ScaleDown Toolcall Fast, NVIDIA Nemotron). |
 | **Web search provider = Automatic** | DSH default. DeepSeek models use DeepSeek's server-side search. **Every other model, including `openrouter/free`, uses the DeepSeek Search API, which is billed per search.** Do not leave it on Automatic. |
 | **`dsh-web-search-plugin`** | Adds Tavily and other engines. Must be installed into each profile you use. Its settings card exists in the desktop and web apps only. |
@@ -322,7 +322,7 @@ python3 - <<'EOF'
 import yaml
 class L(yaml.SafeLoader): pass
 L.add_multi_constructor('tag:yaml.org,2002:js', lambda l,s,n: l.construct_scalar(n))
-d=yaml.load(open('/mnt/c/Users/<user>/.dsh/profiles/pi-tui/cordis.patch.yml'),Loader=L)
+d=yaml.load(open('/mnt/c/Users/oldhorse/.dsh/profiles/pi-tui/cordis.patch.yml'),Loader=L)
 print("OK, entries:",[e.get('id') or 'insert' for e in d])
 EOF
 ```
