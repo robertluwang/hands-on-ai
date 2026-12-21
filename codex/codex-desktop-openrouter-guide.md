@@ -92,7 +92,6 @@ Entry used here, one per model:
 ```json
 {
   "models": [
-  "models": [
     {
       "slug": "deepseek/deepseek-v4-flash",
       "display_name": "DeepSeek V4 Flash",
