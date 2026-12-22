@@ -101,7 +101,20 @@ Entry used here, one per model:
         "text"
       ],
       "shell_type": "shell_command",
-      "supported_reasoning_levels": [],
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast responses"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deeper reasoning"
+        }
+      ],
       "supports_reasoning_summaries": false,
       "supports_parallel_tool_calls": false,
       "support_verbosity": true,
@@ -115,27 +128,47 @@ Entry used here, one per model:
         "limit": 10000
       },
       "experimental_supported_tools": [],
-      "supported_tools": []
+      "supported_tools": [],
+      "default_reasoning_level": "medium"
     },
     {
       "slug": "deepseek/deepseek-v4-pro",
       "display_name": "DeepSeek V4 Pro",
       "context_window": 1048576,
       "max_context_window": 1048576,
-      "input_modalities": ["text"],
+      "input_modalities": [
+        "text"
+      ],
       "shell_type": "shell_command",
-      "supported_reasoning_levels": [],
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast responses"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deeper reasoning"
+        }
+      ],
       "supports_reasoning_summaries": false,
       "supports_parallel_tool_calls": false,
       "support_verbosity": true,
       "supported_in_api": true,
       "default_verbosity": "low",
       "visibility": "list",
-      "priority": 1000,
+      "priority": 950,
       "base_instructions": "You are an expert software engineer.",
-      "truncation_policy": { "mode": "tokens", "limit": 10000 },
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
       "experimental_supported_tools": [],
-      "supported_tools": []
+      "supported_tools": [],
+      "default_reasoning_level": "medium"
     }
   ]
 }
