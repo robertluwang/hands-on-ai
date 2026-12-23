@@ -12,7 +12,7 @@ This guide covers installation, authentication, VS Code BYOK configuration, CLI 
 
 * **Operating system:** macOS 15.8.5 or later
 * **Editor:** VS Code 1.151.1 or later
-* **Shell:** zsh
+* **Shell:** bash
 * **GitHub Copilot plan:** Copilot Free
 * **BYOK provider:** OpenRouter
 * **Web search provider:** Tavily MCP
@@ -261,9 +261,9 @@ The CLI configuration gives terminal workflows the same GitHub Free, OpenRouter 
 
 ### Shell Environment
 
-Store secrets in `~/.zshrc` rather than in `~/.copilot/*.json`:
+Store secrets in `~/.bashrc` rather than in `~/.copilot/*.json`:
 
-```zsh
+```bash
 export OPENROUTER_API_KEY="sk-or-v1-YOUR_KEY"
 export TAVILY_API_KEY="tvly-YOUR_KEY"
 
@@ -275,7 +275,7 @@ copilot() {
 Then reload the shell:
 
 ```bash
-source ~/.zshrc
+source ~/.bashrc
 type copilot
 printenv OPENROUTER_API_KEY TAVILY_API_KEY
 ```
