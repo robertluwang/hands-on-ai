@@ -1,0 +1,68 @@
+{
+  "name": "grok-buttons",
+  "displayName": "Grok Buttons",
+  "description": "Three editor title buttons that open Grok Build profiles (xAI, OpenRouter, DeepSeek) in fresh VS Code side terminals.",
+  "publisher": "local",
+  "version": "0.0.4",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Grok Buttons",
+      "properties": {
+        "grokButtons.openIn": {
+          "type": "string",
+          "enum": [
+            "editorSide",
+            "terminalView"
+          ],
+          "enumDescriptions": [
+            "Open Grok in a terminal editor in the rightmost editor group (full height on the right).",
+            "Open Grok in the Terminal view wherever it is docked, for example the Secondary Side Bar."
+          ],
+          "default": "editorSide",
+          "description": "Where the Grok buttons open their terminals."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "grokButtons.xai",
+        "title": "Grok: xAI Free Plan",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "grokButtons.openrouter",
+        "title": "Grok: OpenRouter Free",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "grokButtons.deepseek",
+        "title": "Grok: DeepSeek V4 Flash",
+        "icon": "$(zap)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "grokButtons.xai",
+          "group": "navigation@90"
+        },
+        {
+          "command": "grokButtons.openrouter",
+          "group": "navigation@91"
+        },
+        {
+          "command": "grokButtons.deepseek",
+          "group": "navigation@92"
+        }
+      ]
+    }
+  }
+}
