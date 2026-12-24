@@ -78,7 +78,7 @@ OpenCode can ask permission before edits if configured to do so, but that prompt
 ]
 ```
 
-Because edits are allowed globally, OpenCode applies changes without asking first. If you want an approval step before writes, change the `edit` rule from `"allow"` to `"ask"` (or narrow its `resource` pattern). That still produces an OpenCode prompt, not Claude Code's Keep/Reject UI.
+Because edits are allowed globally, OpenCode applies changes without asking first. If you want an approval step before writes, change the `edit` rule from `"allow"` to `"ask"` (or narrow its `resource` pattern). That still produces an OpenCode prompt, not Claude Code's Keep/Reject UI. Note: The current `sst-dev.opencode` extension (v1.0.1) creates a new terminal and sends the `opencode` command immediately, which can cause the command to be swallowed if the shell is still initializing. This is tracked as issue #75951 in the OpenCode GitHub repository; the maintainers are working on a fix that waits for shell integration before sending the command.
 
 ---
 
