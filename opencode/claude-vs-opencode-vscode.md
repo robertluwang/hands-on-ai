@@ -4,7 +4,7 @@
 
 This guide compares how **Claude Code** and **OpenCode** behave inside VS Code, with focus on the most visible difference: **Claude Code has a built-in proposed-diff review UI with Keep/Reject controls, while OpenCode edits files directly and relies on normal VS Code file watching + Git diffs.**
 
-For the broader Claude Code + Codex + OpenCode setup comparison, see [`../copilot/claude-codex-opencode-vscode.md`](../copilot/claude-codex-opencode-vscode.md).
+For the broader Claude Code + Codex + OpenCode setup comparison, see [`claude-codex-opencode-vscode.md`](https://github.com/robertluwang/hands-on-ai/blob/main/copilot/claude-codex-opencode-vscode.md).
 
 ---
 
