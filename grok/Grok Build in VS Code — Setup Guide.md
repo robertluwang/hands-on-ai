@@ -102,11 +102,11 @@ Put `grokButtons.openIn` in user settings — it is a UI placement preference, n
 ### 3.4 Working directory and environment
 
 - The terminal starts in the active file's workspace folder; if no file is active, the first workspace folder; if no folder is open, the home directory.
-- The integrated terminal launches your shell, so `PATH` (including `~/.local/bin` where `grok` lives, via `~/.bashrc`; `~/.zshrc` has the same entry) and `OPENROUTER_API_KEY` (via `~/.bashrc`) are inherited from your shell environment.
+- The integrated terminal launches your shell, so `PATH` (including `~/.local/bin` where `grok` lives) and `OPENROUTER_API_KEY` are inherited from your shell environment (both are exported from `~/.bashrc` on this machine).
 - `GROK_HOME` is added by the extension for each terminal, so it is visible to the shell and to anything launched from that terminal. In a button terminal, `echo $GROK_HOME` should print the expected profile folder (`~/.grok` or `~/.grok-openrouter`).
 - If VS Code was launched from Dock/Spotlight and the shell environment did not reach it, make sure `OPENROUTER_API_KEY` is visible to VS Code. Either launch VS Code from a shell that has the key:
   ```bash
-  source ~/.zshrc
+  source ~/.bashrc
   "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" /path/to/repo
   ```
   or, on macOS, pass it to GUI apps and fully restart VS Code:
@@ -296,7 +296,7 @@ Then in VS Code:
 | Button terminal shows only `GROK_HOME=... grok` was not run / `env \| grep GROK` is empty | Fixed in 0.0.4: `GROK_HOME` is passed as the terminal's own environment variable and the command is executed via shell integration after the prompt is ready. Reload the window so VS Code loads 0.0.4, then click again; `echo $GROK_HOME` should be non-empty. |
 | Button terminal stops at `run ssh-agent for github?` or shows `ROK_HOME=... command not found` | A blocking interactive prompt in `~/.bashrc` consumed the typed command during shell startup. The local `~/.bashrc` was changed to reuse an ssh-agent non-interactively via `~/.ssh/ssh-agent.env`; if you restore the old file, remove the `read -p` prompt. |
 | Grok button opens the terminal in the bottom panel instead of the right side | The window is still running an older version of the extension, or `"grokButtons.openIn"` is set to `"terminalView"` (which uses whatever dock position the Terminal view has). Reload the window; the default `"editorSide"` opens a terminal editor in the rightmost editor group. |
-| `grok: command not found` in a Grok terminal | The terminal's `PATH` does not include `~/.local/bin`. Check `~/.zshrc` exports it and that `~/.local/bin/grok --version` works in a fresh terminal. |
+| `grok: command not found` in a Grok terminal | The terminal's `PATH` does not include `~/.local/bin`. Check `~/.bashrc` exports it and that `~/.local/bin/grok --version` works in a fresh terminal. |
 | OpenRouter button still shows xAI models / wrong profile | The button sets `GROK_HOME=$HOME/.grok-openrouter` in the terminal environment. Check `echo $GROK_HOME`, confirm `~/.grok-openrouter/config.toml` exists, and that `GROK_HOME="$HOME/.grok-openrouter" grok models` lists the OpenRouter models. |
 | OpenRouter prompts fail with 401/403 or "using its own API key" | `OPENROUTER_API_KEY` is not in the VS Code terminal environment. Launch VS Code from a shell that sources the file exporting it (`~/.bashrc` on this machine), or `launchctl setenv OPENROUTER_API_KEY "$OPENROUTER_API_KEY"` and fully restart VS Code. Workspace `.env` is not forwarded for this key. OpenRouter's free model can still rate-limit even with a valid key. |
 | AFK Pilot panel is empty / disabled | Workspace is in Restricted Mode. **Manage → Trust** the folder, or open a trusted folder. Extension requires VS Code 1.106+. |
