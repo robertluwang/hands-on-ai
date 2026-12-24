@@ -2,6 +2,8 @@
 
 All three tools treat **VS Code as a frontend** over a shared CLI configuration on disk. If you configure them once in your home directory, both the terminal CLI and the VS Code extension stay in sync.
 
+> **Focused comparison:** for Claude Code vs OpenCode specifically inside VS Code — Keep/Accept review vs Git diff review, why OpenCode needs a Git workspace for diffs, and setup/verification workflows — see [`opencode/claude-vs-opencode-vscode.md`](../opencode/claude-vs-opencode-vscode.md).
+
 | Feature | **Claude Code** | **OpenAI Codex** | **OpenCode (SST)** |
 | --- | --- | --- | --- |
 | **Extension Type** | Native sidebar/tab GUI chat | Native sidebar GUI chat (`openai.chatgpt`) | Terminal TUI launcher (`sst-dev.opencode`) + community sidebar GUIs |
