@@ -1,4 +1,4 @@
-## Architecture Overview: How All Three Fit Together in VS Code
+# Architecture Overview: How All Three Fit Together in VS Code
 
 All three tools treat **VS Code as a frontend** over a shared CLI configuration on disk. If you configure them once in your home directory, both the terminal CLI and the VS Code extension stay in sync.
 
