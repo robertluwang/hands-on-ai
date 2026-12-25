@@ -1,0 +1,21 @@
+{
+	"folders": [
+		{
+			"name": "hands-on-ai",
+			"path": "."
+		},
+		{
+			"name": "artark-ai",
+			"path": "../artark-ai"
+		},
+		{
+			"name": "ai",
+			"path": "../../ai"
+		},
+		{
+			"name": "project",
+			"path": "../../project"
+		}
+	],
+	"settings": {}
+}
