@@ -4,10 +4,11 @@ number: "02"
 slug: codex
 status: published
 published_at: 2026-12-25
-updated_at: 2026-12-25
-video_id: 6gQoagMKrw0
-url: https://youtu.be/6gQoagMKrw0
-duration: "3:05"
+updated_at: 2026-12-26
+update_note: "v2: VS Code runs in Remote WSL sharing ~/.codex with the TUI, not native Win11; re-uploaded, old video deleted"
+video_id: JhWF59bUJCg
+url: https://youtu.be/JhWF59bUJCg
+duration: "3:11"
 ---
 
 # Metadata — Episode 2
@@ -29,11 +30,13 @@ config.toml, a local models.json for the picker, and the restart fix that
 actually applies config changes. On the Mac side there is no desktop
 guide from me — the app needs macOS 14 or later and OpenAI ends official
 Intel Mac support on 15 January 2027 — so the terminal and VS Code carry
-the Mac, sharing the same config. Windows is the tricky part: desktop and
-VS Code live on Windows 11 with config in my Windows home, while the
-terminal is the Linux Codex binary inside WSL2 — and in my setup the
-terminal and the VS Code plugin share the same config. The sidebar runs
-my default account; the paid lane is `codex -p deepseek` in the terminal.
+the Mac, sharing the same config. Windows is the tricky part: only the
+desktop app is native on Windows 11, with config in my Windows home.
+The terminal and VS Code both run inside WSL2 — I install the Codex
+extension in the Remote-WSL window, so the plugin shares the same
+~/.codex config as the terminal. The sidebar runs my default account;
+the paid lane is `codex -p deepseek` in the terminal. My rule: all
+agents through Remote WSL, nothing configured in native PowerShell.
 
 The free plan, honestly: OpenAI's pricing page (25 Dec 2026) lists Free
 as limited Codex in the desktop app, terminal and editor from Plus — yet
@@ -53,14 +56,14 @@ placeholders — use your own and set a per-key credit limit.
 
 ## Chapters
 0:00 Hook — free first
-0:18 The matrix — two homes on Windows
-0:40 Desktop on Windows 11
-1:00 Restart fix
-1:19 Terminal in WSL2 — two lanes
-1:41 VS Code on Windows — sidebar vs terminal
-2:03 Free plan, honestly
-2:23 Search — two doors
-2:42 My verdict
+0:18 The matrix — desktop native, agents in WSL
+0:42 Desktop on Windows 11
+1:02 Restart fix
+1:21 Terminal in WSL2 — two lanes
+1:43 VS Code in Remote WSL — sidebar vs terminal
+2:09 Free plan, honestly
+2:29 Search — two doors
+2:48 My verdict
 
 ## Tags
 codex, openai, chatgpt free, windows 11, wsl2, macos, vs code, openrouter,

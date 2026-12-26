@@ -7,149 +7,157 @@ I'm Robert.
 Episode two is Codex, and my rule is free first.
 
 3
-00:00:03,932 --> 00:00:13,163
+00:00:03,932 --> 00:00:13,161
 I sign in with a free ChatGPT account, and when I want a stronger or cheaper lane, I switch one profile to paid DeepSeek V4 Flash on OpenRouter.
 
 4
-00:00:13,163 --> 00:00:17,778
-Desktop, terminal, and VS Code — one shared dot-codex folder underneath.
+00:00:13,161 --> 00:00:18,289
+Desktop, terminal, and VS Code — terminal and editor share one dot-codex folder.
 
 5
-00:00:18,278 --> 00:00:19,169
+00:00:18,789 --> 00:00:19,654
 Here's my map.
 
 6
-00:00:19,169 --> 00:00:21,587
-Windows is the tricky part: two homes.
+00:00:19,654 --> 00:00:21,322
+Windows is the tricky part.
 
 7
-00:00:21,587 --> 00:00:26,360
-Desktop and VS Code live on Windows eleven, with config in my Windows home.
+00:00:21,322 --> 00:00:26,574
+The desktop app lives natively on Windows eleven, with its config in my Windows home.
 
 8
-00:00:26,360 --> 00:00:29,542
-The terminal lives inside WSL2, as a Linux binary.
+00:00:26,574 --> 00:00:31,826
+Everything else — the terminal and VS Code — runs inside WSL2, sharing one dot-codex.
 
 9
-00:00:29,542 --> 00:00:40,106
+00:00:31,826 --> 00:00:42,083
 On the Mac side, the desktop app needs macOS fourteen or later, and Intel support ends January fifteenth, twenty twenty-seven — so terminal and VS Code carry the Mac.
 
 10
-00:00:40,606 --> 00:00:45,250
+00:00:42,583 --> 00:00:47,227
 Desktop on Windows: I sign in free, then point the model requests at OpenRouter.
 
 11
-00:00:45,250 --> 00:00:48,559
+00:00:47,227 --> 00:00:50,536
 The key goes in an environment variable, never in a file.
 
 12
-00:00:48,559 --> 00:00:56,859
+00:00:50,536 --> 00:00:58,836
 In config dot toml, the provider, model, and catalog keys sit above the first table header — below it, they silently belong to the wrong table.
 
 13
-00:00:56,859 --> 00:00:59,878
+00:00:58,836 --> 00:01:01,855
 A local models dot json puts DeepSeek in the picker.
 
 14
-00:01:00,378 --> 00:01:03,790
+00:01:02,356 --> 00:01:05,768
 The fix that mattered: closing the window is not quitting.
 
 15
-00:01:03,790 --> 00:01:07,614
+00:01:05,768 --> 00:01:09,592
 Background processes keep the old config and the old environment.
 
 16
-00:01:07,614 --> 00:01:14,204
+00:01:09,592 --> 00:01:16,182
 I quit, end the Codex and ChatGPT processes in Task Manager, reopen, and start a new chat — never an old thread.
 
 17
-00:01:14,204 --> 00:01:19,028
+00:01:16,182 --> 00:01:21,006
 Then I check OpenRouter's activity page: the DeepSeek slug there proves the route.
 
 18
-00:01:19,528 --> 00:01:24,388
+00:01:21,506 --> 00:01:26,366
 My terminal Codex is the Linux binary inside WSL2, and the two lanes live there.
 
 19
-00:01:24,388 --> 00:01:26,818
+00:01:26,366 --> 00:01:28,796
 Plain codex means my free ChatGPT login.
 
 20
-00:01:26,818 --> 00:01:34,412
+00:01:28,796 --> 00:01:36,390
 Codex dash p deepseek layers a profile file that swaps in OpenRouter — provider, model, catalog — without touching the login.
 
 21
-00:01:34,412 --> 00:01:41,156
+00:01:36,390 --> 00:01:43,134
 The base config stays provider-neutral, so the free lane never leaks into the paid one, or the other way round.
 
 22
-00:01:41,656 --> 00:01:48,110
-In VS Code on Windows eleven, the official openai dot chatgpt extension uses the config in my Windows home.
+00:01:43,633 --> 00:01:54,096
+In VS Code, I install the official openai dot chatgpt extension inside the Remote WSL window, so the plugin runs in WSL2 and shares one dot-codex with the terminal.
 
 23
-00:01:48,110 --> 00:01:50,763
-The sidebar runs my default ChatGPT account.
+00:01:54,096 --> 00:01:56,903
+The sidebar runs my default ChatGPT account;
 
 24
-00:01:50,763 --> 00:01:55,528
-When I want OpenRouter, the paid lane is codex dash p deepseek in the terminal.
+00:01:56,903 --> 00:02:00,412
+the paid lane is codex dash p deepseek in the terminal.
 
 25
-00:01:55,528 --> 00:02:03,550
-In my setup the WSL terminal and the VS Code plugin share the same config — same files, diffs in Source Control, staged hunk by hunk.
+00:02:00,412 --> 00:02:04,048
+Same files, diffs in Source Control, staged hunk by hunk.
 
 26
-00:02:04,050 --> 00:02:05,487
-The free plan, honestly.
+00:02:04,048 --> 00:02:09,216
+My rule: every agent through Remote WSL, nothing configured in native PowerShell.
 
 27
-00:02:05,487 --> 00:02:13,931
-OpenAI's pricing page, checked December twenty-fifth, lists Free as limited Codex in the desktop app, with the terminal and editor from Plus.
+00:02:09,717 --> 00:02:11,154
+The free plan, honestly.
 
 28
-00:02:13,931 --> 00:02:17,704
-But my own WSL2 test signed in free in the CLI and got answers.
+00:02:11,154 --> 00:02:19,598
+OpenAI's pricing page, checked December twenty-fifth, lists Free as limited Codex in the desktop app, with the terminal and editor from Plus.
 
 29
-00:02:17,704 --> 00:02:19,261
-Both facts are true today;
+00:02:19,598 --> 00:02:23,371
+But my own WSL2 test signed in free in the CLI and got answers.
 
 30
-00:02:19,261 --> 00:02:20,519
-neither is a promise.
+00:02:23,371 --> 00:02:24,928
+Both facts are true today;
 
 31
-00:02:20,519 --> 00:02:23,633
-Check your account, and keep the paid profile ready.
+00:02:24,928 --> 00:02:26,186
+neither is a promise.
 
 32
-00:02:24,133 --> 00:02:25,344
-Search has two doors.
+00:02:26,186 --> 00:02:29,300
+Check your account, and keep the paid profile ready.
 
 33
-00:02:25,344 --> 00:02:36,702
-Codex's built-in search service ran at zero search fees in my test, even beside a paid third-party model — but its quotas on the free plan are undocumented, and its tool schemas bloat every prompt.
+00:02:29,800 --> 00:02:31,011
+Search has two doors.
 
 34
-00:02:36,702 --> 00:02:40,565
-Tavily is the predictable lane: explicit quota, explicit citations.
+00:02:31,011 --> 00:02:42,369
+Codex's built-in search service ran at zero search fees in my test, even beside a paid third-party model — but its quotas on the free plan are undocumented, and its tool schemas bloat every prompt.
 
 35
-00:02:40,565 --> 00:02:42,583
-I keep both, and I choose per task.
+00:02:42,369 --> 00:02:46,232
+Tavily is the predictable lane: explicit quota, explicit citations.
 
 36
-00:02:43,083 --> 00:02:54,306
-My verdict: free login for everyday Codex, one profile flag for paid DeepSeek — headline seven cents in, fourteen out per million tokens on December twenty-fifth, one million context.
+00:02:46,232 --> 00:02:48,250
+I keep both, and I choose per task.
 
 37
-00:02:54,306 --> 00:02:59,887
-Desktop and VS Code on Windows, the terminal in WSL2, and terminal plus VS Code on the Mac.
+00:02:48,750 --> 00:02:59,800
+My verdict: free login for everyday Codex, one profile flag for paid DeepSeek — headline seven cents in, fourteen out per million tokens on December twenty-fifth, one million context.
 
 38
-00:02:59,887 --> 00:03:02,647
-Commands and my full guides are linked below.
+00:02:59,800 --> 00:03:01,793
+Desktop native on Windows eleven;
 
 39
-00:03:02,647 --> 00:03:04,977
+00:03:01,793 --> 00:03:05,899
+terminal and VS Code inside WSL2, and the same pair carries the Mac.
+
+40
+00:03:05,899 --> 00:03:08,616
+Commands and my full guides are linked below.
+
+41
+00:03:08,616 --> 00:03:10,911
 I'm Robert — see you in episode three.

@@ -19,9 +19,12 @@
 - VS Code: official extension openai.chatgpt reads ~/.codex/config.toml;
   named profiles are separate ~/.codex/<name>.config.toml files; sidebar
   default account, integrated terminal for the OpenRouter profile; diffs
-  via /diff or Source Control. My Win11 setup: VS Code native with
-  config in my Windows home; terminal is the Linux binary in WSL2;
-  terminal and plugin share the same config.
+  via /diff or Source Control. My Win11 setup (corrected 26 Dec 2026):
+  the extension is installed inside the Remote-WSL window, so the plugin
+  runs in WSL2 and shares the WSL ~/.codex with the terminal TUI; only
+  the desktop app is native Win11 with Windows-home config. My rule from
+  Win11 testing: all agents go through the Remote WSL extension, no
+  config on Win11 native PowerShell.
 - DeepSeek V4 Flash on OpenRouter: 1,048,576 context; headline
   $0.07 in / $0.14 out per 1M tokens, 25 Dec 2026; providers vary
   (default route seen at $0.09/$0.18). Check the model page.

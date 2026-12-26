@@ -61,11 +61,12 @@ private env file (`chmod 600`), never in config or repos.
 
 ## VS Code
 
-- On Windows 11 I run VS Code natively, with the official
-  `openai.chatgpt` extension and config in my Windows home
-  (`C:\Users\<you>\.codex\`).
-- My terminal Codex is the Linux binary inside WSL2. In my setup the
-  terminal and the VS Code plugin share the same config.
+- On Windows 11 I install the official `openai.chatgpt` extension
+  inside the Remote-WSL window, so the plugin runs in WSL2 and shares
+  the WSL `~/.codex` config with my terminal Codex (the Linux binary).
+  Only the desktop app is native Win11 with Windows-home config.
+- My rule from Win11 testing: all agents go through the Remote WSL
+  extension — no config on Win11 native PowerShell.
 - Sidebar: default ChatGPT account. Paid lane: `codex -p deepseek`
   in the terminal.
 - Save open files before prompting; review diffs in Source Control.
