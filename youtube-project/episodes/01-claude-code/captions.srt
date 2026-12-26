@@ -95,37 +95,41 @@ Headline price on December twenty-fifth, twenty twenty-six: seven cents in, four
 Providers vary — I check the model page and my activity log, and I set a per-key credit limit.
 
 25
-00:02:32,172 --> 00:02:38,833
-For web search I use Tavily, and I turn the built-in search tools off in permissions, so searches go where I can see them.
+00:02:32,172 --> 00:02:37,289
+For web search I use Tavily, and I turn the built-in search tools off in permissions.
 
 26
-00:02:38,833 --> 00:02:42,873
+00:02:37,289 --> 00:02:41,744
 In the terminal and VS Code that's the Tavily plugin and the tvly command.
 
 27
-00:02:42,873 --> 00:02:47,241
-In the desktop chat tab it's the built-in web search connector, provider Tavily.
+00:02:41,744 --> 00:02:47,222
+In Desktop chat, I don't modify the built-in Web search entry — that's the wrong direction.
 
 28
-00:02:47,241 --> 00:02:48,333
-Same key, two doors.
+00:02:47,222 --> 00:02:56,974
+I create a new blank Managed MCP server named tavily: Streamable HTTP, Bearer header, OAuth none, default on — and allow mcp dot tavily dot com on the Egress tab.
 
 29
-00:02:48,833 --> 00:02:57,285
-First task, every surface: open a real repo, check slash status, then ask — explain this codebase, make one small change, show me the diff.
+00:02:56,974 --> 00:02:58,178
+Same key, two doors.
 
 30
-00:02:57,285 --> 00:02:59,534
-I review every edit before I keep it.
+00:02:58,678 --> 00:03:07,130
+First task, every surface: open a real repo, check slash status, then ask — explain this codebase, make one small change, show me the diff.
 
 31
-00:02:59,534 --> 00:03:05,797
-My verdict: desktop to start, VS Code to review, terminal for serious work — one paid model underneath.
+00:03:07,130 --> 00:03:09,379
+I review every edit before I keep it.
 
 32
-00:03:05,797 --> 00:03:08,533
-Commands and my full guides are linked below.
+00:03:09,379 --> 00:03:15,642
+My verdict: desktop to start, VS Code to review, terminal for serious work — one paid model underneath.
 
 33
-00:03:08,533 --> 00:03:10,661
+00:03:15,642 --> 00:03:18,378
+Commands and my full guides are linked below.
+
+34
+00:03:18,378 --> 00:03:20,506
 I'm Robert, see you in episode two.

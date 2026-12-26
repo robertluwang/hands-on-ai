@@ -69,8 +69,12 @@ claude plugin marketplace add tavily-ai/skills
 claude plugin install tavily@tavily-plugins
 ```
 
-Desktop chat tab: Developer → Configure Third-Party Inference… → Connectors →
-Web search, provider `tavily`. Also turn OFF OpenRouter server-side Web
+Desktop chat tab: do NOT modify the built-in Web search entry. Developer →
+Configure Third-Party Inference… → MCP SERVERS → Managed MCP servers →
++ Add server → blank entry: name `tavily`, URL `https://mcp.tavily.com/mcp/`,
+Transport Streamable HTTP, Headers `Authorization: Bearer <your-tavily-key>`,
+OAuth None, Default state On → Save Changes → Apply Changes → Egress tab:
+allow `mcp.tavily.com` if outbound restricted. Also turn OFF OpenRouter server-side Web
 Search / Web Fetch (Settings → Tools → Server Tools).
 
 ## Verify, every surface

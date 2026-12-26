@@ -56,9 +56,11 @@ log, and I set a per-key credit limit.
 
 ### 9 · Tavily search
 For web search I use Tavily, and I turn the built-in search tools off in
-permissions, so searches go where I can see them. In the terminal and VS Code
-that's the Tavily plugin and the tvly command. In the desktop chat tab it's
-the built-in web search connector, provider Tavily. Same key, two doors.
+permissions. In the terminal and VS Code that's the Tavily plugin and the
+tvly command. In Desktop chat, I don't modify the built-in Web search
+entry — that's the wrong direction. I create a new blank Managed MCP server
+named tavily: Streamable HTTP, Bearer header, OAuth none, default on — and
+allow mcp dot tavily dot com on the Egress tab. Same key, two doors.
 
 ### 10 · Hands-on and verdict
 First task, every surface: open a real repo, check slash status, then ask —

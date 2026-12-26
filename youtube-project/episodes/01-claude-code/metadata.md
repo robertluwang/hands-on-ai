@@ -19,7 +19,10 @@ model page), with Tavily for web search.
 Desktop goes through Developer Mode and a gateway config. The terminal uses
 an apiKeyHelper on my Mac and an auth token inside WSL2. The VS Code plugin
 installs in the WSL remote window on Windows, so settings live with the
-project. Commands are copy-paste ready in my guides below; keys are
+project. For Tavily in Desktop chat I create a new blank Managed MCP server
+named tavily (Streamable HTTP, Bearer header, OAuth none, default on, Egress
+allows mcp.tavily.com) — I don't modify the built-in Web search entry.
+Commands are copy-paste ready in my guides below; keys are
 placeholders — use your own, keep them out of repos and screenshots, and set
 a per-key credit limit.
 
@@ -40,7 +43,7 @@ Narration: Microsoft Edge TTS, en-US-AndrewNeural.
 1:53 VS Code plugin
 2:11 The paid model: DeepSeek V4 Flash
 2:32 Tavily search, two doors
-2:48 Hands-on first task and my verdict
+2:58 Hands-on first task and my verdict
 
 ## Tags
 claude code, anthropic, macos, windows 11, wsl2, vs code, openrouter,

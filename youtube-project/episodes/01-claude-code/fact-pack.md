@@ -25,8 +25,11 @@
 - Shared `~/.claude/settings.json` across Desktop Code tab, TUI, VS Code.
 - VS Code on Windows: install extension in the WSL remote window; settings
   live in the WSL home.
-- Tavily: plugin + tvly in TUI/VS Code; built-in websearch connector
-  (provider tavily) in Desktop chat; built-in WebSearch/WebFetch denied;
+- Tavily: plugin + tvly in TUI/VS Code; Desktop chat uses a NEW blank
+  Managed MCP server named tavily (https://mcp.tavily.com/mcp/, Streamable
+  HTTP, Authorization Bearer header, OAuth None, Default On, Egress allows
+  mcp.tavily.com) — do not modify the built-in Web search entry;
+  built-in WebSearch/WebFetch denied;
   OpenRouter server-side search tools off.
 
 ## Gaps / compromises
