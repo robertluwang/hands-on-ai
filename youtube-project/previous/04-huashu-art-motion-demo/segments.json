@@ -1,0 +1,58 @@
+[
+ {
+  "id": 1,
+  "title": "Concrete opening",
+  "text": "No title card. I open on a concrete object: brush, ink stone, and one red seal. This is huashu-art-motion. I installed it, with fences. One paper palette is locked for the whole film.",
+  "audio": 12.84,
+  "dur": 13.19,
+  "start": 0.0
+ },
+ {
+  "id": 2,
+  "title": "Layout",
+  "text": "Layout first. One focus per frame, main type at least three times the supporting type, and a storyboard row before any animation: time, object, action, camera, and eight characters or less on screen.",
+  "audio": 13.2,
+  "dur": 13.55,
+  "start": 13.19
+ },
+ {
+  "id": 3,
+  "title": "Kinetic type y5",
+  "text": "Grammar y5 is kinetic type. Keywords slam in with an exponential ease and a spring settle. Enter slow, exit fast, then hold at least half a second so the eye can actually read.",
+  "audio": 10.968,
+  "dur": 11.318,
+  "start": 26.74
+ },
+ {
+  "id": 4,
+  "title": "Camera grammar",
+  "text": "Camera is punctuation. A slow push for transitions, a punch only for a reveal or a key number, then go and return. While you are reading, the camera stays perfectly still.",
+  "audio": 10.896,
+  "dur": 11.246,
+  "start": 38.058
+ },
+ {
+  "id": 5,
+  "title": "Style range",
+  "text": "Thirty-six styles, nine explainer grammars. Bauhaus geometry, gold pattern, ink wash, Dunhuang bands, pop dots, all redrawn here in my own motifs. No blue-purple gradient. That is the anti-slop gate.",
+  "audio": 14.232,
+  "dur": 14.582,
+  "start": 49.304
+ },
+ {
+  "id": 6,
+  "title": "Before / after",
+  "text": "Same content, two treatments. Left, a plain slide: bullets, equal weight, nothing to remember. Right, one huge number, one accent, one idea. That difference is the whole point of art direction.",
+  "audio": 13.704,
+  "dur": 14.054,
+  "start": 63.886
+ },
+ {
+  "id": 7,
+  "title": "Verdict",
+  "text": "Verdict: it complements explain-video, Remotion, and HyperFrames as an art-direction layer, not a renderer replacement. Five hundred twenty-one files, seventy-four megabytes, MIT. I installed it with fences; its style cards join my pipeline.",
+  "audio": 15.768,
+  "dur": 16.118,
+  "start": 77.94
+ }
+]

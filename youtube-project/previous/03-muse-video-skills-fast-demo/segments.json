@@ -1,0 +1,50 @@
+[
+ {
+  "id": 1,
+  "text": "This VM has one hundred four skills in total. Only thirty-two are video related, and those are today's review. Three renderers, one pipeline, video as code.",
+  "title": "Scope",
+  "audio": 10.416,
+  "dur": 10.766,
+  "start": 0
+ },
+ {
+  "id": 2,
+  "text": "Explain-video is the outer workflow. It turns a blog or concept into script, narration, visuals, captions, and assembly. Dynamic edit is the default, one visual source per segment.",
+  "title": "Outer workflow",
+  "audio": 12.432,
+  "dur": 12.782,
+  "start": 10.766
+ },
+ {
+  "id": 3,
+  "text": "HyperFrames writes HTML and GSAP. Remotion writes React, frame by frame. Both seek Chrome deterministically, and ffmpeg encodes. Pick per segment: motion design, precision charts, or fast assembly.",
+  "title": "Renderers",
+  "audio": 14.304,
+  "dur": 14.654,
+  "start": 23.548000000000002
+ },
+ {
+  "id": 4,
+  "text": "Blender is the hero: realistic Cycles, about twenty-two seconds a frame. Three.js is the sprinter: stylized turntables at one point three. Motion-prompt adds two hundred sixty-four named moves.",
+  "title": "3D lane",
+  "audio": 12.744,
+  "dur": 13.094,
+  "start": 38.202
+ },
+ {
+  "id": 5,
+  "text": "Edge TTS locks timing per segment. Captions burn in and ship as SRT. FFmpeg cuts, mixes, and loudness-normalizes to minus sixteen. Captions and loudness are checked before publishing.",
+  "title": "Assembly + gates",
+  "audio": 11.568,
+  "dur": 11.918,
+  "start": 51.296
+ },
+ {
+  "id": 6,
+  "text": "The rule is simple: audit, pin, demo, then sync. CPU rendering is the honest limit, and Concat stays gated. Fast when it can be, precise when it must be.",
+  "title": "Decision rule",
+  "audio": 11.448,
+  "dur": 11.798,
+  "start": 63.214
+ }
+]

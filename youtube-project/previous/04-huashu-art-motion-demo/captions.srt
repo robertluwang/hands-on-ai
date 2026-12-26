@@ -1,0 +1,109 @@
+1
+00:00:00,000 --> 00:00:01,004
+No title card.
+
+2
+00:00:01,004 --> 00:00:05,595
+I open on a concrete object: brush, ink stone, and
+one red seal.
+
+3
+00:00:05,595 --> 00:00:07,460
+This is huashu-art-motion.
+
+4
+00:00:07,460 --> 00:00:09,469
+I installed it, with fences.
+
+5
+00:00:09,469 --> 00:00:12,840
+One paper palette is locked for the whole film.
+
+6
+00:00:13,190 --> 00:00:14,057
+Layout first.
+
+7
+00:00:14,057 --> 00:00:26,390
+One focus per frame, main type at least three times
+the supporting type, and a storyboard row before any
+animation: time, object, action, camera, and eight
+characters or less on screen.
+
+8
+00:00:26,740 --> 00:00:28,442
+Grammar y5 is kinetic type.
+
+9
+00:00:28,442 --> 00:00:32,350
+Keywords slam in with an exponential ease and a
+spring settle.
+
+10
+00:00:32,350 --> 00:00:37,708
+Enter slow, exit fast, then hold at least half a
+second so the eye can actually read.
+
+11
+00:00:38,058 --> 00:00:39,476
+Camera is punctuation.
+
+12
+00:00:39,476 --> 00:00:45,343
+A slow push for transitions, a punch only for a
+reveal or a key number, then go and return.
+
+13
+00:00:45,343 --> 00:00:48,954
+While you are reading, the camera stays perfectly
+still.
+
+14
+00:00:49,304 --> 00:00:52,426
+Thirty-six styles, nine explainer grammars.
+
+15
+00:00:52,426 --> 00:00:59,833
+Bauhaus geometry, gold pattern, ink wash, Dunhuang
+bands, pop dots, all redrawn here in my own motifs.
+
+16
+00:00:59,833 --> 00:01:01,575
+No blue-purple gradient.
+
+17
+00:01:01,575 --> 00:01:03,536
+That is the anti-slop gate.
+
+18
+00:01:03,886 --> 00:01:05,978
+Same content, two treatments.
+
+19
+00:01:05,978 --> 00:01:10,594
+Left, a plain slide: bullets, equal weight, nothing
+to remember.
+
+20
+00:01:10,594 --> 00:01:13,839
+Right, one huge number, one accent, one idea.
+
+21
+00:01:13,839 --> 00:01:17,590
+That difference is the whole point of art direction.
+
+22
+00:01:17,940 --> 00:01:25,791
+Verdict: it complements explain-video, Remotion, and
+HyperFrames as an art-direction layer, not a
+renderer replacement.
+
+23
+00:01:25,791 --> 00:01:29,684
+Five hundred twenty-one files, seventy-four
+megabytes, MIT.
+
+24
+00:01:29,684 --> 00:01:33,708
+I installed it with fences; its style cards join my
+pipeline.

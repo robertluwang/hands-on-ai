@@ -1,0 +1,143 @@
+1
+00:00:00,000 --> 00:00:01,525
+This phone does not exist.
+
+2
+00:00:01,525 --> 00:00:06,218
+Muse imagined it, built it in Blender, and rendered it on a machine with no GPU.
+
+3
+00:00:06,218 --> 00:00:09,620
+But Blender was not the first tool I tried that afternoon.
+
+4
+00:00:09,970 --> 00:00:17,457
+It started with Bob, a 3D engine for AI agents that fits in about one megabyte, and claims to be faster than Blender.
+
+5
+00:00:17,457 --> 00:00:20,336
+I let Muse install it, but only in a sandbox.
+
+6
+00:00:20,336 --> 00:00:23,600
+No network, no home folder, one writable directory.
+
+7
+00:00:23,950 --> 00:00:27,736
+A steel plate with five holes evaluated in eight milliseconds.
+
+8
+00:00:27,736 --> 00:00:32,439
+Then I asked for a young man's head, and got a crude bust made of ellipsoids.
+
+9
+00:00:32,439 --> 00:00:34,699
+Fast, tiny, and useless for that job.
+
+10
+00:00:34,699 --> 00:00:37,630
+So Bob was uninstalled, and its outputs deleted.
+
+11
+00:00:37,980 --> 00:00:43,390
+Sculta, the engine Bob copied, audited cleaner, but it has the same modeling ceiling.
+
+12
+00:00:43,390 --> 00:00:47,017
+Brush was different: Gaussian splatting from real photos.
+
+13
+00:00:47,017 --> 00:00:51,218
+Beautiful, but it needs a GPU, and it outputs a splat, not a mesh.
+
+14
+00:00:51,218 --> 00:00:53,000
+Both stayed off the machine.
+
+15
+00:00:53,350 --> 00:00:55,752
+So we installed the boring answer.
+
+16
+00:00:55,752 --> 00:00:56,741
+Blender 5.3.1.
+
+17
+00:00:56,741 --> 00:01:08,610
+Three hundred eighty-eight megabytes to download, about 1.3 gigabytes on disk, checksum verified, running headless, with Cycles on CPU, because this machine has no GPU.
+
+18
+00:01:08,960 --> 00:01:12,495
+The skills came from the EL4CTEO blender-skills repo.
+
+19
+00:01:12,495 --> 00:01:15,963
+Muse audited all twenty-eight before installing ten.
+
+20
+00:01:15,963 --> 00:01:17,231
+No network imports.
+
+21
+00:01:17,231 --> 00:01:19,832
+Subprocess only in the headless runner.
+
+22
+00:01:19,832 --> 00:01:22,500
+Pinned to one commit, and no MCP bridge.
+
+23
+00:01:22,850 --> 00:01:26,193
+I would not let Muse sync anything until it impressed me.
+
+24
+00:01:26,193 --> 00:01:29,828
+First demo: over-ear headphones, built from one Python script.
+
+25
+00:01:29,828 --> 00:01:33,464
+Copper rings, leather cushions, a cable swooping to the floor.
+
+26
+00:01:33,464 --> 00:01:35,810
+Three minutes, eleven seconds to render.
+
+27
+00:01:36,160 --> 00:01:38,203
+The best part was not the render.
+
+28
+00:01:38,203 --> 00:01:43,218
+The QA skill checked Muse's own scene, found unapplied scale and open curve ends.
+
+29
+00:01:43,218 --> 00:01:47,119
+Muse fixed both, and the export came out as a verified web GLB.
+
+30
+00:01:47,119 --> 00:01:49,410
+A tool that catches its own mistakes.
+
+31
+00:01:49,760 --> 00:01:52,502
+Then I asked Muse to imagine a future iPhone.
+
+32
+00:01:52,502 --> 00:01:58,109
+A titanium slab, a glowing edge, a full-width camera bar, and a color-shifting ceramic back.
+
+33
+00:01:58,109 --> 00:02:02,070
+Even the screen was drawn procedurally, Montreal weather and all.
+
+34
+00:02:02,420 --> 00:02:09,980
+I said I was impressed, and only then did the dashboard go from seventy-two to eighty-two skills, and the public repo get its commit.
+
+35
+00:02:09,980 --> 00:02:11,628
+The full story is on my blog.
+
+36
+00:02:11,628 --> 00:02:13,390
+The link is in the description.

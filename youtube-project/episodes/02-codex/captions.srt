@@ -1,0 +1,155 @@
+1
+00:00:00,150 --> 00:00:00,855
+I'm Robert.
+
+2
+00:00:00,855 --> 00:00:03,932
+Episode two is Codex, and my rule is free first.
+
+3
+00:00:03,932 --> 00:00:13,163
+I sign in with a free ChatGPT account, and when I want a stronger or cheaper lane, I switch one profile to paid DeepSeek V4 Flash on OpenRouter.
+
+4
+00:00:13,163 --> 00:00:17,778
+Desktop, terminal, and VS Code — one shared dot-codex folder underneath.
+
+5
+00:00:18,278 --> 00:00:19,169
+Here's my map.
+
+6
+00:00:19,169 --> 00:00:21,587
+Windows is the tricky part: two homes.
+
+7
+00:00:21,587 --> 00:00:26,360
+Desktop and VS Code live on Windows eleven, with config in my Windows home.
+
+8
+00:00:26,360 --> 00:00:29,542
+The terminal lives inside WSL2, as a Linux binary.
+
+9
+00:00:29,542 --> 00:00:40,106
+On the Mac side, the desktop app needs macOS fourteen or later, and Intel support ends January fifteenth, twenty twenty-seven — so terminal and VS Code carry the Mac.
+
+10
+00:00:40,606 --> 00:00:45,250
+Desktop on Windows: I sign in free, then point the model requests at OpenRouter.
+
+11
+00:00:45,250 --> 00:00:48,559
+The key goes in an environment variable, never in a file.
+
+12
+00:00:48,559 --> 00:00:56,859
+In config dot toml, the provider, model, and catalog keys sit above the first table header — below it, they silently belong to the wrong table.
+
+13
+00:00:56,859 --> 00:00:59,878
+A local models dot json puts DeepSeek in the picker.
+
+14
+00:01:00,378 --> 00:01:03,790
+The fix that mattered: closing the window is not quitting.
+
+15
+00:01:03,790 --> 00:01:07,614
+Background processes keep the old config and the old environment.
+
+16
+00:01:07,614 --> 00:01:14,204
+I quit, end the Codex and ChatGPT processes in Task Manager, reopen, and start a new chat — never an old thread.
+
+17
+00:01:14,204 --> 00:01:19,028
+Then I check OpenRouter's activity page: the DeepSeek slug there proves the route.
+
+18
+00:01:19,528 --> 00:01:24,388
+My terminal Codex is the Linux binary inside WSL2, and the two lanes live there.
+
+19
+00:01:24,388 --> 00:01:26,818
+Plain codex means my free ChatGPT login.
+
+20
+00:01:26,818 --> 00:01:34,412
+Codex dash p deepseek layers a profile file that swaps in OpenRouter — provider, model, catalog — without touching the login.
+
+21
+00:01:34,412 --> 00:01:41,156
+The base config stays provider-neutral, so the free lane never leaks into the paid one, or the other way round.
+
+22
+00:01:41,656 --> 00:01:48,110
+In VS Code on Windows eleven, the official openai dot chatgpt extension uses the config in my Windows home.
+
+23
+00:01:48,110 --> 00:01:50,763
+The sidebar runs my default ChatGPT account.
+
+24
+00:01:50,763 --> 00:01:55,528
+When I want OpenRouter, the paid lane is codex dash p deepseek in the terminal.
+
+25
+00:01:55,528 --> 00:02:03,550
+In my setup the WSL terminal and the VS Code plugin share the same config — same files, diffs in Source Control, staged hunk by hunk.
+
+26
+00:02:04,050 --> 00:02:05,487
+The free plan, honestly.
+
+27
+00:02:05,487 --> 00:02:13,931
+OpenAI's pricing page, checked December twenty-fifth, lists Free as limited Codex in the desktop app, with the terminal and editor from Plus.
+
+28
+00:02:13,931 --> 00:02:17,704
+But my own WSL2 test signed in free in the CLI and got answers.
+
+29
+00:02:17,704 --> 00:02:19,261
+Both facts are true today;
+
+30
+00:02:19,261 --> 00:02:20,519
+neither is a promise.
+
+31
+00:02:20,519 --> 00:02:23,633
+Check your account, and keep the paid profile ready.
+
+32
+00:02:24,133 --> 00:02:25,344
+Search has two doors.
+
+33
+00:02:25,344 --> 00:02:36,702
+Codex's built-in search service ran at zero search fees in my test, even beside a paid third-party model — but its quotas on the free plan are undocumented, and its tool schemas bloat every prompt.
+
+34
+00:02:36,702 --> 00:02:40,565
+Tavily is the predictable lane: explicit quota, explicit citations.
+
+35
+00:02:40,565 --> 00:02:42,583
+I keep both, and I choose per task.
+
+36
+00:02:43,083 --> 00:02:54,306
+My verdict: free login for everyday Codex, one profile flag for paid DeepSeek — headline seven cents in, fourteen out per million tokens on December twenty-fifth, one million context.
+
+37
+00:02:54,306 --> 00:02:59,887
+Desktop and VS Code on Windows, the terminal in WSL2, and terminal plus VS Code on the Mac.
+
+38
+00:02:59,887 --> 00:03:02,647
+Commands and my full guides are linked below.
+
+39
+00:03:02,647 --> 00:03:04,977
+I'm Robert — see you in episode three.

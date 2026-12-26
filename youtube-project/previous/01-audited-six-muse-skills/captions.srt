@@ -1,0 +1,205 @@
+1
+00:00:00,000 --> 00:00:02,434
+Six Muse skills were making the rounds,
+
+2
+00:00:02,434 --> 00:00:03,744
+with the usual pitch:
+
+3
+00:00:03,744 --> 00:00:07,551
+clone and go. I do not clone
+and go. A skill is instructions,
+
+4
+00:00:07,551 --> 00:00:08,737
+and sometimes code,
+
+5
+00:00:08,737 --> 00:00:11,670
+running on my machine. So I read all six first,
+
+6
+00:00:11,670 --> 00:00:12,918
+and installed three.
+
+7
+00:00:13,268 --> 00:00:15,453
+The six were muse-xkit, Agent Reach,
+
+8
+00:00:15,453 --> 00:00:17,949
+muse-skill-manager, muse-active-learning,
+
+9
+00:00:17,949 --> 00:00:19,072
+muse-video-prompt,
+
+10
+00:00:19,072 --> 00:00:25,563
+and awesome-muse-skills. Agent Reach was already
+installed since October. The other five were new to me.
+
+11
+00:00:25,913 --> 00:00:26,913
+First install:
+
+12
+00:00:26,913 --> 00:00:30,095
+muse-xkit. It reads public X posts with no API key,
+
+13
+00:00:30,095 --> 00:00:32,654
+no login, and no cookies. One Python file,
+
+14
+00:00:32,654 --> 00:00:35,088
+about four thousand nine hundred lines,
+
+15
+00:00:35,088 --> 00:00:41,578
+standard library only. I wrapped it so the optional
+paid channels are forced off. Then I tested it live:
+
+16
+00:00:41,578 --> 00:00:45,260
+a search returned four
+real posts in about fifteen seconds,
+
+17
+00:00:45,260 --> 00:00:48,256
+and reading one post took one point one seconds.
+
+18
+00:00:48,606 --> 00:00:49,606
+Second:
+
+19
+00:00:49,606 --> 00:00:52,664
+muse-skill-manager. A read-only inventory script,
+
+20
+00:00:52,664 --> 00:00:57,032
+about two hundred ninety lines.
+It scans every skill and reports size,
+
+21
+00:00:57,032 --> 00:00:59,591
+scripts, and health. Where it has no data,
+
+22
+00:00:59,591 --> 00:01:00,902
+like usage frequency,
+
+23
+00:01:00,902 --> 00:01:06,019
+it says unknown instead of inventing
+a number. That restraint is why I trusted it.
+
+24
+00:01:06,369 --> 00:01:07,369
+Third:
+
+25
+00:01:07,369 --> 00:01:11,051
+muse-video-prompt. A six-part
+workflow for generated video,
+
+26
+00:01:11,051 --> 00:01:17,916
+with a thirty-eight line frame extractor and no network
+access. But it carried the author's personal defaults,
+
+27
+00:01:17,916 --> 00:01:23,470
+so I stripped those out. A borrowed skill
+should not change how my assistant talks to me.
+
+28
+00:01:23,820 --> 00:01:28,501
+Two did not make it. muse-active-learning
+duplicates memory I already have,
+
+29
+00:01:28,501 --> 00:01:37,425
+and wants a wide global routing rule. And awesome-muse-skills claims
+three thousand four hundred sixty-one skills. A catalog is a search index,
+
+30
+00:01:37,425 --> 00:01:38,486
+not an installer.
+
+31
+00:01:38,836 --> 00:01:42,081
+Agent Reach stayed. It has run since October fourth,
+
+32
+00:01:42,081 --> 00:01:43,766
+in an isolated environment,
+
+33
+00:01:43,766 --> 00:01:48,884
+with no login channels configured.
+xkit now covers the X reading gap it left open,
+
+34
+00:01:48,884 --> 00:01:53,127
+without cookies. The two tools
+overlap less than the pitch suggests.
+
+35
+00:01:53,477 --> 00:01:57,846
+Then the full count. Seventy-two
+skills in total. Fifty-nine built in,
+
+36
+00:01:57,846 --> 00:02:00,467
+thirteen custom. Seventy green, two yellow,
+
+37
+00:02:00,467 --> 00:02:06,021
+and both yellows were built-in skills
+flagged only for size. Nothing of mine was flagged.
+
+38
+00:02:06,371 --> 00:02:08,930
+I turned that inventory into a dashboard,
+
+39
+00:02:08,930 --> 00:02:12,986
+and published the thirteen
+custom skills in a public GitHub repo:
+
+40
+00:02:12,986 --> 00:02:14,172
+robertluwang, slash,
+
+41
+00:02:14,172 --> 00:02:17,979
+muse-custom-skills. Scanned
+for secrets first. Only mentions,
+
+42
+00:02:17,979 --> 00:02:18,979
+no values.
+
+43
+00:02:19,329 --> 00:02:20,640
+The rules are boring,
+
+44
+00:02:20,640 --> 00:02:29,314
+and that is the point. Read the code first. Pin the commit you
+audited. Strip personal defaults. Treat catalogs as indexes. Three installs,
+
+45
+00:02:29,314 --> 00:02:30,314
+two rejections,
+
+46
+00:02:30,314 --> 00:02:32,928
+one keep. The full audit trail is on the blog,
+
+47
+00:02:32,928 --> 00:02:32,928
+link in the description.

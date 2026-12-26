@@ -1,0 +1,79 @@
+1
+00:00:00,150 --> 00:00:03,135
+This VM has one hundred four skills in total.
+
+2
+00:00:03,135 --> 00:00:07,381
+Only thirty-two are video related, and those are today's review.
+
+3
+00:00:07,381 --> 00:00:10,366
+Three renderers, one pipeline, video as code.
+
+4
+00:00:10,916 --> 00:00:13,322
+Explain-video is the outer workflow.
+
+5
+00:00:13,322 --> 00:00:19,204
+It turns a blog or concept into script, narration, visuals, captions, and assembly.
+
+6
+00:00:19,204 --> 00:00:23,148
+Dynamic edit is the default, one visual source per segment.
+
+7
+00:00:23,698 --> 00:00:26,097
+HyperFrames writes HTML and GSAP.
+
+8
+00:00:26,097 --> 00:00:28,860
+Remotion writes React, frame by frame.
+
+9
+00:00:28,860 --> 00:00:32,858
+Both seek Chrome deterministically, and ffmpeg encodes.
+
+10
+00:00:32,858 --> 00:00:37,802
+Pick per segment: motion design, precision charts, or fast assembly.
+
+11
+00:00:38,352 --> 00:00:43,081
+Blender is the hero: realistic Cycles, about twenty-two seconds a frame.
+
+12
+00:00:43,081 --> 00:00:47,350
+Three.js is the sprinter: stylized turntables at one point three.
+
+13
+00:00:47,350 --> 00:00:50,896
+Motion-prompt adds two hundred sixty-four named moves.
+
+14
+00:00:51,446 --> 00:00:53,892
+Edge TTS locks timing per segment.
+
+15
+00:00:53,892 --> 00:00:56,267
+Captions burn in and ship as SRT.
+
+16
+00:00:56,267 --> 00:01:00,656
+FFmpeg cuts, mixes, and loudness-normalizes to minus sixteen.
+
+17
+00:01:00,656 --> 00:01:02,814
+Captions and loudness are checked before publishing.
+
+18
+00:01:03,364 --> 00:01:06,940
+The rule is simple: audit, pin, demo, then sync.
+
+19
+00:01:06,940 --> 00:01:11,260
+CPU rendering is the honest limit, and Concat stays gated.
+
+20
+00:01:11,260 --> 00:01:14,612
+Fast when it can be, precise when it must be.

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "01-hook",
+  "overlay": "A phone that does not exist",
+  "text": "This phone does not exist. Muse imagined it, built it in Blender, and rendered it on a machine with no GPU. But Blender was not the first tool I tried that afternoon.",
+  "visual": "tt-iphone",
+  "duration": 9.62
+ },
+ {
+  "id": "02-bob",
+  "overlay": "Bob \u00b7 ~1 MB \u00b7 sandboxed",
+  "text": "It started with Bob, a 3D engine for AI agents that fits in about one megabyte, and claims to be faster than Blender. I let Muse install it, but only in a sandbox. No network, no home folder, one writable directory.",
+  "visual": "scroll-bob",
+  "duration": 13.63
+ },
+ {
+  "id": "03-bob-head",
+  "overlay": "8 ms plate \u00b7 ellipsoid head",
+  "text": "A steel plate with five holes evaluated in eight milliseconds. Then I asked for a young man's head, and got a crude bust made of ellipsoids. Fast, tiny, and useless for that job. So Bob was uninstalled, and its outputs deleted.",
+  "visual": "scroll-bob-2",
+  "duration": 13.68
+ },
+ {
+  "id": "04-sculta-brush",
+  "overlay": "Sculta \u00b7 Brush \u00b7 both rejected",
+  "text": "Sculta, the engine Bob copied, audited cleaner, but it has the same modeling ceiling. Brush was different: Gaussian splatting from real photos. Beautiful, but it needs a GPU, and it outputs a splat, not a mesh. Both stayed off the machine.",
+  "visual": "scroll-sculta-brush",
+  "duration": 15.02
+ },
+ {
+  "id": "05-blender",
+  "overlay": "Blender 5.3.1 \u00b7 headless \u00b7 Cycles CPU",
+  "text": "So we installed the boring answer. Blender 5.3.1. Three hundred eighty-eight megabytes to download, about 1.3 gigabytes on disk, checksum verified, running headless, with Cycles on CPU, because this machine has no GPU.",
+  "visual": "blender-clip",
+  "duration": 15.26
+ },
+ {
+  "id": "06-skills",
+  "overlay": "10 of 28 skills \u00b7 pinned @ 164b01d",
+  "text": "The skills came from the EL4CTEO blender-skills repo. Muse audited all twenty-eight before installing ten. No network imports. Subprocess only in the headless runner. Pinned to one commit, and no MCP bridge.",
+  "visual": "scroll-blender-skills",
+  "duration": 13.54
+ },
+ {
+  "id": "07-headphones",
+  "overlay": "Demo 1 \u00b7 headphones \u00b7 3m 11s render",
+  "text": "I would not let Muse sync anything until it impressed me. First demo: over-ear headphones, built from one Python script. Copper rings, leather cushions, a cable swooping to the floor. Three minutes, eleven seconds to render.",
+  "visual": "tt-headphones",
+  "duration": 12.96
+ },
+ {
+  "id": "08-qa",
+  "overlay": "qa_check: PASS \u00b7 GLB verified",
+  "text": "The best part was not the render. The QA skill checked Muse's own scene, found unapplied scale and open curve ends. Muse fixed both, and the export came out as a verified web GLB. A tool that catches its own mistakes.",
+  "visual": "qa-terminal",
+  "duration": 13.25
+ },
+ {
+  "id": "09-iphone",
+  "overlay": "Demo 2 \u00b7 iPhone Aura concept",
+  "text": "Then I asked Muse to imagine a future iPhone. A titanium slab, a glowing edge, a full-width camera bar, and a color-shifting ceramic back. Even the screen was drawn procedurally, Montreal weather and all.",
+  "visual": "tt-iphone-2",
+  "duration": 12.31
+ },
+ {
+  "id": "10-close",
+  "overlay": "72 \u2192 82 skills \u00b7 link in description",
+  "text": "I said I was impressed, and only then did the dashboard go from seventy-two to eighty-two skills, and the public repo get its commit. The full story is on my blog. The link is in the description.",
+  "visual": "scroll-custom-skills-blog",
+  "duration": 10.97
+ }
+]

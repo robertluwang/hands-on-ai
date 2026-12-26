@@ -1,0 +1,78 @@
+# Commands — Episode 2 Codex
+
+Keys are placeholders. Use your own, keep them out of repos and screenshots,
+and set a per-key credit limit on OpenRouter.
+
+## Desktop on Windows 11
+
+```powershell
+setx OPENROUTER_API_KEY "sk-or-<your-key>"
+```
+
+`C:\Users\<you>\.codex\config.toml` — top-level keys above the first
+`[table]` header:
+
+```toml
+model_provider = "openrouter"
+model = "deepseek/deepseek-v4-flash"
+model_catalog_json = 'C:\Users\<you>\.codex\models.json'
+
+[model_providers.openrouter]
+name = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+env_key = "OPENROUTER_API_KEY"
+wire_api = "responses"
+supports_websockets = false
+```
+
+Restart properly after every config change: quit, end Codex/ChatGPT
+processes in Task Manager, reopen, new chat. Verify on
+https://openrouter.ai/activity — the DeepSeek slug proves the route.
+
+## Terminal (WSL2 tested; same profiles on macOS)
+
+```bash
+npm install -g @openai/codex
+codex --version
+codex doctor
+codex login            # free ChatGPT account, default lane
+codex                  # free lane
+codex -p deepseek      # paid OpenRouter lane
+```
+
+`~/.codex/deepseek.config.toml`:
+
+```toml
+model_provider = "openrouter"
+model = "deepseek/deepseek-v4-flash"
+model_catalog_json = "~/.codex/models.json"
+model_reasoning_effort = "none"
+
+[model_providers.openrouter]
+name = "OpenRouter"
+base_url = "https://openrouter.ai/api/v1"
+env_key = "OPENROUTER_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+```
+
+Keep the base `~/.codex/config.toml` provider-neutral. Keys live in a
+private env file (`chmod 600`), never in config or repos.
+
+## VS Code
+
+- On Windows 11 I run VS Code natively, with the official
+  `openai.chatgpt` extension and config in my Windows home
+  (`C:\Users\<you>\.codex\`).
+- My terminal Codex is the Linux binary inside WSL2. In my setup the
+  terminal and the VS Code plugin share the same config.
+- Sidebar: default ChatGPT account. Paid lane: `codex -p deepseek`
+  in the terminal.
+- Save open files before prompting; review diffs in Source Control.
+
+## Search
+
+```bash
+tvly --status
+tvly search "OpenRouter Responses API" --max-results 1 --json
+```
