@@ -1,3 +1,15 @@
+---
+kind: previous
+number: "02"
+slug: blender-skills-muse
+status: published
+published_at: 2026-12-19
+updated_at: 2026-12-19
+video_id: wUyMpAx7RUU
+url: https://youtu.be/wUyMpAx7RUU
+duration: "2:14"
+---
+
 # YouTube metadata — Blender skills video
 
 ## Title (primary)

@@ -1,3 +1,16 @@
+---
+kind: episode        # episode | previous
+number: "<NN>"       # series order, matches the folder prefix
+slug: <slug>         # matches the folder name after the number
+status: draft        # draft | published | unpublished
+published_at: null   # YYYY-MM-DD, set on upload
+updated_at: null     # YYYY-MM-DD, bump on re-upload or correction
+update_note: null    # what changed, when updated_at moves after publish
+video_id: null
+url: null
+duration: null       # "M:SS"
+---
+
 # YouTube metadata — <title>
 
 **Title:** <one clear promise, numbers I measured>

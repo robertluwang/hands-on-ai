@@ -1,3 +1,15 @@
+---
+kind: episode
+number: "02"
+slug: codex
+status: published
+published_at: 2026-12-25
+updated_at: 2026-12-25
+video_id: 6gQoagMKrw0
+url: https://youtu.be/6gQoagMKrw0
+duration: "3:05"
+---
+
 # Metadata — Episode 2
 
 ## Title

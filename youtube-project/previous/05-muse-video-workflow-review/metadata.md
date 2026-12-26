@@ -1,3 +1,16 @@
+---
+kind: previous
+number: "05"
+slug: muse-video-workflow-review
+status: unpublished
+created_at: 2026-12-25
+published_at: null
+updated_at: 2026-12-25
+video_id: null
+url: null
+duration: "2:19"
+---
+
 # YouTube metadata — Muse video workflow and skills review
 
 

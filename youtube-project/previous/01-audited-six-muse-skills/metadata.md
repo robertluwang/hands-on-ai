@@ -1,3 +1,15 @@
+---
+kind: previous
+number: "01"
+slug: audited-six-muse-skills
+status: published
+published_at: 2026-12-19
+updated_at: 2026-12-19
+video_id: mNltEhZTYIY
+url: https://youtu.be/mNltEhZTYIY
+duration: "2:33"
+---
+
 # YouTube metadata — I Audited Six Muse Skills and Installed Three
 
 

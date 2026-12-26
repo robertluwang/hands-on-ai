@@ -1,3 +1,16 @@
+---
+kind: episode
+number: "01"
+slug: claude-code
+status: published
+published_at: 2026-12-25
+updated_at: 2026-12-25
+update_note: "v2 re-upload, scene 9 Tavily correction (blank Managed MCP server); first upload deleted"
+video_id: 3c7R1hbgaFk
+url: https://youtu.be/3c7R1hbgaFk
+duration: "3:21"
+---
+
 # Metadata — Episode 1
 
 ## Title

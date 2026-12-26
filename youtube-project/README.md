@@ -55,3 +55,7 @@ Older demo folders in this repository (`gemini-api-demo/`, `chroma-api-demo/`, `
 ## A note on numbers
 
 I only put a number on screen when I measured it or read it in the tool's own documentation. When a 'free' setup bills me anyway, I say so and film the correction — that is exactly what the DSH billing episode is for.
+
+## Naming and timestamps
+
+Folders keep a stable number-plus-slug name (`episodes/01-claude-code/`) — the number is series order, and the name never changes on publish or re-upload. Timestamps live in each folder's `metadata.md` front matter instead: `published_at`, `updated_at` (with an `update_note` when a correction re-uploads), `video_id`, `url`, and `duration`. The status table above is the chronological index.

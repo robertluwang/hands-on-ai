@@ -1,3 +1,15 @@
+---
+kind: previous
+number: "03"
+slug: muse-video-skills-fast-demo
+status: published
+published_at: 2026-12-25
+updated_at: 2026-12-25
+video_id: yCw_2fZfMi4
+url: https://youtu.be/yCw_2fZfMi4
+duration: "1:15"
+---
+
 # YouTube metadata — Muse video skills fast demo (v2)
 
 

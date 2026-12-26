@@ -1,3 +1,15 @@
+---
+kind: previous
+number: "04"
+slug: huashu-art-motion-demo
+status: published
+published_at: 2026-12-25
+updated_at: 2026-12-25
+video_id: n2QZHWqgpHY
+url: https://youtu.be/n2QZHWqgpHY
+duration: "1:34"
+---
+
 # YouTube metadata — huashu-art-motion demo
 
 **Title:** Art, Not Slides: I Installed huashu-art-motion for Artistic Presentation Design
