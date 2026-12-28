@@ -1,0 +1,199 @@
+1
+00:00:00,150 --> 00:00:00,915
+I'm Robert.
+
+2
+00:00:00,915 --> 00:00:09,333
+Episode five is DSH, the DeepSeek Harness — the exact setup: free model, my own Tavily search, default system search off.
+
+3
+00:00:09,333 --> 00:00:12,881
+Windows eleven is native, desktop plus terminal UI;
+
+4
+00:00:12,881 --> 00:00:14,620
+macOS fifteen is the CLI.
+
+5
+00:00:14,620 --> 00:00:16,846
+Every client is its own profile.
+
+6
+00:00:17,346 --> 00:00:20,386
+Step one: OpenRouter dashboard, Keys, Create key.
+
+7
+00:00:20,386 --> 00:00:25,536
+Name it dsh, set a one-to-two-dollar credit limit, other tools keep their own keys.
+
+8
+00:00:25,536 --> 00:00:29,755
+Gotcha: the limit counts lifetime usage unless I set a reset period.
+
+9
+00:00:29,755 --> 00:00:33,788
+A used-up key just stops, which is exactly the protection I want.
+
+10
+00:00:34,288 --> 00:00:36,579
+Windows desktop: Settings, Models.
+
+11
+00:00:36,579 --> 00:00:41,903
+Add OpenRouter, paste the capped key, add slug openrouter/free, set it default.
+
+12
+00:00:41,903 --> 00:00:47,834
+The key is stored as the shared reference OPENROUTER_API_KEY, never in the profile file.
+
+13
+00:00:47,834 --> 00:00:52,484
+The patch file then shows the free router as the agent default model.
+
+14
+00:00:52,985 --> 00:00:58,936
+Search: run the plugin command for the desktop profile, then fully quit and restart the app.
+
+15
+00:00:58,936 --> 00:01:09,675
+Settings, Web search and fetch: provider Tavily, auth mode API key chosen explicitly — pasting a key does not switch it — my own Tavily key, depth Basic, local fetch.
+
+16
+00:01:09,675 --> 00:01:09,998
+Save;
+
+17
+00:01:09,998 --> 00:01:11,809
+both fields show Overridden.
+
+18
+00:01:11,809 --> 00:01:15,820
+Topic is General, or News if I mostly ask about recent events.
+
+19
+00:01:16,319 --> 00:01:18,773
+That pinning switches the default off.
+
+20
+00:01:18,773 --> 00:01:26,847
+On Automatic, openrouter/free routes to a billed per-search tool — globe rows, five to seven cents over zero-cost model rows.
+
+21
+00:01:26,847 --> 00:01:34,146
+After Save, the patch shows provider tavily, tavilyMode keyed, empty tavilyApiKey, searchProvider dsh-web-search.
+
+22
+00:01:34,646 --> 00:01:36,494
+The TUI is the pi-tui profile;
+
+23
+00:01:36,494 --> 00:01:38,588
+desktop settings don't carry over.
+
+24
+00:01:38,588 --> 00:01:40,806
+Same plugin command, profile pi-tui.
+
+25
+00:01:40,806 --> 00:01:48,691
+Back up its cordis.patch.yml, set openrouter apiKeyEnv to the shared reference, and append the Tavily and web entries on screen.
+
+26
+00:01:48,691 --> 00:01:54,296
+Don't touch the other entries in that file, and keep the backup until a test search passes.
+
+27
+00:01:54,796 --> 00:01:56,971
+The host reads config only at start;
+
+28
+00:01:56,971 --> 00:01:59,268
+closing the client doesn't restart it.
+
+29
+00:01:59,268 --> 00:02:07,546
+Run dsh-tui-restart with Start, launch dsh-tui from a project folder, ask what is news today — Activity should read web_search times one.
+
+30
+00:02:08,046 --> 00:02:11,791
+Mac: check command -v dsh, dsh version, node version first.
+
+31
+00:02:11,791 --> 00:02:22,265
+This release wants Node twenty-four point twenty-two point three plus in the twenty-four line, or twenty-six point thirteen point one plus — Node twenty-five is out.
+
+32
+00:02:22,265 --> 00:02:27,343
+Inspect dist-tags and engines, install an explicit version, never assume newest.
+
+33
+00:02:27,343 --> 00:02:32,865
+With nvm, each Node version has its own global packages, so I re-check after switching.
+
+34
+00:02:33,365 --> 00:02:38,504
+Official profiles: dsh web on localhost thirty eighty, headless takes a prompt.
+
+35
+00:02:38,504 --> 00:02:48,653
+Terminal UI is community Pi — add dsh-pi-tui zero point seven point zero into pi-tui, paired with DSH release candidate five, start from the project folder.
+
+36
+00:02:49,154 --> 00:02:52,119
+Models register in the pi-tui patch file.
+
+37
+00:02:52,119 --> 00:03:00,003
+Merge, don't duplicate: openrouter with apiKeyEnv, base URL, model IDs openrouter/free and deepseek-v4-flash.
+
+38
+00:03:00,003 --> 00:03:02,752
+Verify with dump-config piped to grep.
+
+39
+00:03:02,752 --> 00:03:05,066
+DeepSeek account stays separate.
+
+40
+00:03:05,066 --> 00:03:09,912
+A key alone registers nothing — the patch is what lists the models.
+
+41
+00:03:10,412 --> 00:03:15,947
+Keys reach the host before it starts: hidden prompt or a sourced secrets file, never plain YAML.
+
+42
+00:03:15,947 --> 00:03:20,905
+Tavily plugin, pinned version on screen, into pi-tui with the same entries as Windows.
+
+43
+00:03:20,905 --> 00:03:23,039
+ModSearch optional, web profile only.
+
+44
+00:03:23,039 --> 00:03:28,170
+If the host is already running without the keys, I restart the daemon with them exported.
+
+45
+00:03:28,669 --> 00:03:38,869
+Verify: test search, then Activity — zero dollars, no globe, no web search line, key name dsh — Tavily up about one credit, weekly glance after.
+
+46
+00:03:38,869 --> 00:03:40,640
+Tool-ignoring free model?
+
+47
+00:03:40,640 --> 00:03:41,632
+Resend or pin.
+
+48
+00:03:41,632 --> 00:03:45,315
+Verdict: capped key, own Tavily pinned, default off.
+
+49
+00:03:45,315 --> 00:03:51,832
+DeepSeek V4 Flash seven in, fourteen out per million, December twenty-fifth, providers vary.
+
+50
+00:03:51,832 --> 00:03:52,611
+I'm Robert.
