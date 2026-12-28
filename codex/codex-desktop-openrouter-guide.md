@@ -216,9 +216,28 @@ The built-in `web_search` tool is sent through OpenRouter, which fulfills it wit
 web_search = "disabled"
 ```
 
+You can also check **Settings → Configuration** for a web search setting in builds that expose it, and set it to **Disabled**. The top-level config setting works when that UI option is absent.
+
 Valid values: `disabled`, `cached`, `indexed`, `live`. Source: [Codex config reference](https://developers.openai.com/codex/config-file/config-reference).
 
-Replacement via Tavily is not set up here. When you add it, the official route is `npx @tavily/cli init --agent codex` followed by `tvly set-default --codex` (see <https://docs.tavily.com/documentation/tavily-cli>). **(not tested on this machine)**
+### Add Tavily as a remote MCP server
+
+In Codex Desktop, open **Settings → Plugins → MCPs → Add server**. Set the transport/type to **Streamable HTTP** and enter:
+
+- **Name:** `tavily`
+- **URL:** `https://mcp.tavily.com/mcp/?tavilyApiKey=<YOUR_TAVILY_API_KEY>`
+
+Replace the placeholder with your Tavily API key, save, and restart Codex if prompted. Treat the completed URL as a secret because it contains the API key. Tavily documents this endpoint format at <https://docs.tavily.com/documentation/mcp>.
+
+The resulting entry in `%USERPROFILE%\.codex\config.toml` should look like this (with your real key in place of the placeholder):
+
+```toml
+[mcp_servers.tavily]
+enabled = true
+url = "https://mcp.tavily.com/mcp/?tavilyApiKey=<YOUR_TAVILY_API_KEY>"
+```
+
+To check the connection, confirm that `mcp_servers.tavily` appears in the config and that Tavily’s tools are available in a new chat. This MCP setup is separate from the optional Tavily CLI integration described at <https://docs.tavily.com/documentation/tavily-cli>.
 
 ## 10. Troubleshooting
 
