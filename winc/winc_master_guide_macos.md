@@ -193,26 +193,7 @@ This applies generally: any TUI-only command of Claude Code, Codex, Pi, etc. is 
 
 **Main difference from a terminal launcher:** launcher plugins such as `ai-launchers` run the agent's real CLI in Winc's integrated terminal, so you get the full TUI experience (TUI-local slash commands like `/models`, pickers, keybindings, TUI-specific UI). `winc.agent` instead renders its own ACP chat panel: it gives structured diffs, Keep/Reject, permissions cards and MCP integration, but lacks the CLI's TUI user experience. Use the ACP panel for review-first work and a terminal launcher when you need the full TUI.
 
-### 4.4 macOS GUI `PATH` caveat
-
-Winc launched from Finder/Dock does not read `~/.bashrc`, and `launchctl getenv PATH` is empty on this machine. Your CLIs live in `~/.local/bin`, `~/.opencode/bin`, and Node in `~/.hermes/node/bin`. Two reliable options:
-
-1. Launch Winc from a shell that has your PATH: `winc .` (or `open -a winc` after PATH is exported in the environment — from a shell this inherits the shell's environment only for `open` launched apps in some cases; the `winc` CLI is the safest).
-2. Use absolute-path wrapper scripts for agents that must start from a GUI launch:
-
-```bash
-mkdir -p ~/.winc
-cat > ~/.winc/run-codex.sh <<'EOF'
-#!/usr/bin/env bash
-export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$HOME/.hermes/node/bin:$PATH"
-exec "$HOME/.local/bin/codex" "$@"
-EOF
-chmod +x ~/.winc/run-codex.sh
-```
-
-For `winc.agent`, the panel resolves agent programs itself (it uses programs on `PATH`, and installs/caches adapters in `~/.cache/winc-agent/agents`). If an agent says "command not found" or fails to start after a Dock launch, either start Winc from a terminal or use a wrapper/adapter path. For the terminal-launcher plugins, point the binary setting at the wrapper path.
-
-### 4.5 MCP servers
+### 4.4 MCP servers
 
 `winc.agent` gives every chat the built-in **`winc`** MCP server (read-only): active document + selections, unsaved text, pending changes, and all folders in the window. Additional servers go in `~/.config/winc-agent/mcp.json` in standard MCP format:
 
@@ -237,7 +218,7 @@ For `winc.agent`, the panel resolves agent programs itself (it uses programs on 
 - `MCP servers` below the agent list in the panel shows each server, its tools or error, and per-agent switches. Changes apply to new chats; **Reconnect** applies to the open chat.
 - In SSH/WSL/Docker workspaces, servers run inside the workspace and the built-in `winc` server runs via a `sh` script using the plugin's connection.
 
-### 4.6 Daily workflow with `winc.agent`
+### 4.5 Daily workflow with `winc.agent`
 
 1. Open the project: `winc .`.
 2. Click the agent button at the right end of the status bar (or assign a shortcut in **Settings → Shortcuts**). Choose an agent in the picker; use **Add custom…** for any ACP CLI.
@@ -333,14 +314,6 @@ Declarative plugins contribute `settings`, `inputs`, `commands`, `buttons`, `men
   ```
   It is not the plugin manifest; the real manifest is `plugin.json` inside the pinned repo directory.
 - Install/update/uninstall plugins through **Settings → Plugins** in Winc. For local development: **Settings → Plugins → Add Plugin → Load Development Plugin**, or keep the plugin folder under `.../winc/plugins/` and run `winc plugin check`.
-- There is no `winc plugins install <id>@<ver>`, `winc plugins add --git`, `winc plugins add --archive`, `winc plugins link`, or `winc plugins disable` command.
-
-### 6.6 Official plugin sources
-
-- `DEEIX-AI/winc-plugins`: monorepo with `plugins/agent` (`winc.agent`), `plugins/markdown-export`, `plugins/ipynb`, etc.
-- Plugin binaries are `.zip` archives on GitHub release tags like `native-v1.1.9` (for agent 1.7.0), with `sha256` and `size` in `plugin.json`.
-- Installed `winc.agent` 1.3.0 stores its native binary at `.../plugins/winc.agent/.winc-bin/winc-agent` (x86_64 Mach-O). Its `.sha256` file stores the manifest archive digest (`27b4105…1f6ed2`); the unpacked executable itself hashes differently (`88614885…81146c`), so don't expect `shasum -a 256` on the executable to equal `.sha256` (that file mirrors the release archive digest).
-- Old-guide checksum `e3b0c442…b855` is the SHA-256 of an empty string — wrong.
 
 ---
 
@@ -348,8 +321,6 @@ Declarative plugins contribute `settings`, `inputs`, `commands`, `buttons`, `men
 
 - `winc.agent` has `file` scope `all`, `edit`, `terminals`, `process` approved. Agents run commands under your user account; only connect agents/CLIs you trust. Plugin README states the agent's file reads/writes are limited to the workspace folder, but the permission itself is broad (needed for SSH terminals starting in the plugin folder).
 - The plugin never stores API keys. It reads single-key files chosen in its settings and passes env vars to the respective agent process. Do not put keys in `config.json` or plugin JSON.
-- **Action item:** `~/dev/ai/winc/codex.env` contains a plaintext `OPENROUTER_API_KEY` value under the name `CODEX_API_KEY`, is not referenced by any shell profile, and duplicates secrets from `~/.config/secrets/ai.env`. Delete it or move the value into `~/.config/secrets/ai.env` (already sourced from `~/.bashrc`), and consider rotating the exposed key. `~/.bashrc` also exports `OPENROUTER_API_KEY` directly.
-- `~/.config/secrets/ai.env` is mode `0600` and exports `CODEX_API_KEY`, `OPENROUTER_API_KEY`, `TAVILY_API_KEY` (values not shown here).
 - Session data (`state.json`, cached agent sessions) can contain prompts and paths; `~/.cache/winc-agent/agents` stores downloaded npm programs.
 
 ---
@@ -367,10 +338,3 @@ Declarative plugins contribute `settings`, `inputs`, `commands`, `buttons`, `men
 | Plugin validation error | Run `winc plugin check "<plugin folder>"`; see §6.3 rules; check `plugin.json` `winc` constraint against app `0.4.0` |
 | Need to update `winc.agent` | Settings → Plugins → update to 1.7.0 (known to be available in `state.json` pluginUpdates) |
 
----
-
-## 9. Corrections to Older Guides in This Folder
-
-- `winc_master_guide_v2.md`: paths (`~/.config/winc/config.toml`, `plugins/<id>.toml`, `.winc/tasks.toml`, `quick-launchers.toml`), TOML schemas, `winc plugins ...` CLI commands, keybinding tables (`Alt+A`, `Ctrl+Space` launcher), agent palette commands, OpenRouter `winc.agent.toml` config, and checksum example are not real.
-- `winc_master_guide_updated.md`: mostly aligned with the real app (JSON config, macOS plugin path, `winc` flags, validated declarative `plugin.json` rules, `.winc/config.json`, `winc plugin pack`). Treat its component table and remote/SSH details as conceptual unless checked against your build; its `.winc/run.json` fragment and section 6 (`terminal.buttonBar`) are proposals/claims not verified here. Its launcher profile example uses the real `deepseek` spelling.
-- `winc_plugin_agent_harness.md`: matches the installed `ai-launchers` plugin and macOS path; the plugin validates with 0 errors / 0 warnings. Its `deepseek` profile choice matches `~/.codex/deepseek.config.toml`; its note about `nvm` wrappers still applies in spirit (here PATH is `~/.local/bin`/`~/.opencode/bin`/`~/.hermes/node/bin` instead of nvm).
