@@ -22,7 +22,7 @@ Unlike third-party MCP plugins such as **Tavily** (which run via their own `mcp_
 My Prompt
    │
    ▼
-Codex CLI (with deekseek.config.toml)
+Codex CLI (with openrouter.config.toml)
    ├──► [LLM Inference]  ──► OpenRouter ──► DeepInfra (DeepSeek V4 Flash)
    │      • Paid per token ($0.0218 across 68 requests in my test)
    │

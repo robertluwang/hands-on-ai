@@ -9,7 +9,7 @@ macOS 14 or later, and OpenAI ends official Intel Mac support on
 15 January 2027. The terminal and VS Code carry the Mac side, sharing the
 same `~/.codex` config. My VS Code guide covers the TUI free and paid lanes:
 the sidebar runs my default ChatGPT account, and the paid lane is
-`codex -p deepseek` in the terminal. Windows is the tricky part: only
+`codex -p openrouter` in the terminal. Windows is the tricky part: only
 the desktop app is native on Windows 11, with config in my Windows
 home. The terminal and VS Code both run inside WSL2 — I install the
 Codex extension in the Remote-WSL window, so the plugin shares the same

@@ -54,12 +54,12 @@ The Codex CLI and the official VS Code extension (`openai.chatgpt`) both read `~
 Do **not** put `model_provider = "openrouter"` at the top level of `~/.codex/config.toml` if you still want ChatGPT login as your default. Instead:
 
 1. Keep `~/.codex/config.toml` on the default OpenAI auth and add your provider block under `[model_providers.openrouter]`.
-2. Keep your OpenRouter/DeepSeek overrides inside `~/.codex/deekseek.config.toml`.
-3. Use the **VS Code Codex sidebar** for your default ChatGPT account, and run `codex -p deekseek` in **VS Code's integrated terminal** whenever you want OpenRouter/DeepSeek.
+2. Keep your OpenRouter/DeepSeek overrides inside `~/.codex/openrouter.config.toml`.
+3. Use the **VS Code Codex sidebar** for your default ChatGPT account, and run `codex -p openrouter` in **VS Code's integrated terminal** whenever you want OpenRouter/DeepSeek. A missing profile file is ignored and falls back to the base config, so the profile name must match the file name.
 
 ### Working with IDE Diffs
 
-When running `codex -p deekseek` in the integrated terminal, Codex edits the same files on disk that VS Code has open:
+When running `codex -p openrouter` in the integrated terminal, Codex edits the same files on disk that VS Code has open:
 
 * Save open files (`Cmd+K S`) before prompting so VS Code auto-reloads changes cleanly.
 * Inspect diffs either with `/diff` inside Codex or side-by-side in VS Code's **Source Control** panel (`Cmd+Shift+G`), where you can stage or revert individual hunks.
@@ -91,7 +91,7 @@ source ~/.bashrc && code .
 3. **Verify each tool in one place:**
 * Claude Code: run `/status`
 * Codex (default): run `codex` (or open the sidebar)
-* Codex (OpenRouter profile): run `codex -p deekseek` in the integrated terminal
+* Codex (OpenRouter profile): run `codex -p openrouter` in the integrated terminal
 * OpenCode: run `opencode` (or open your docked terminal / sidebar GUI)
 
 

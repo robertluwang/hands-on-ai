@@ -1,20 +1,20 @@
 # Codex CLI on WSL: free ChatGPT login and OpenRouter DeepSeek in separate profiles, plus Tavily
 
-A setup guide for running the OpenAI Codex CLI two ways from one install: with a free ChatGPT account (default), and with a paid DeepSeek model on OpenRouter (`-p deepseek`). Tavily provides web search and page extraction.
+A setup guide for running the OpenAI Codex CLI two ways from one install: with a free ChatGPT account (default), and with a paid DeepSeek model on OpenRouter (`-p openrouter`). Tavily provides web search and page extraction.
 
 Tested in December 2026 on Ubuntu under WSL2 with Codex CLI 0.179.0 and Tavily CLI 0.1.4 (pip). Codex config keys change between releases. If something here is rejected, check `codex --help` and the official docs listed at the end.
 
 **What was and was not verified**
 
-- Verified on this machine: the OpenRouter/DeepSeek path (`codex exec -p deepseek` returned a reply), Tavily, the `-p/--profile` mechanism, and the default mode signed in with a free ChatGPT account. A live question (a stock quote) was answered in the default mode, and the session showed the model ran `tvly` for the lookup.
+- Verified on this machine: the OpenRouter/DeepSeek path (`codex exec -p openrouter` returned a reply), Tavily, the `-p/--profile` mechanism, and the default mode signed in with a free ChatGPT account. A live question (a stock quote) was answered in the default mode, and the session showed the model ran `tvly` for the lookup.
 - Not tested: which models and usage limits a free account gets, and whether `codex login --device-auth` works in WSL. Those points follow OpenAI's documentation and are marked **(unverified)**.
 
 ## 1. What you end up with
 
 ```
  You ──> codex                    (no profile)  ──> OpenAI, signed in with a free ChatGPT account
-     └─> codex -p deepseek        (profile)     ──> OpenRouter /api/v1 (Responses API)
-                                                     └─> deepseek/deepseek-v4-flash (paid)
+     └─> codex -p openrouter     (profile)     ──> OpenRouter /api/v1 (Responses API)
+                                                  └─> deepseek/deepseek-v4-flash (paid)
 
  In both modes the shell tool can run:
      tvly search / tvly extract ──> Tavily API
@@ -26,10 +26,10 @@ Design choices:
 
 | Choice | Reason |
 |---|---|
-| Two modes: default and `-p deepseek` | `codex` with no profile uses the built-in OpenAI provider and the ChatGPT login. `codex -p deepseek` layers a profile file that swaps in OpenRouter. No config editing between uses. |
+| Two modes: default and `-p openrouter` | `codex` with no profile uses the built-in OpenAI provider and the ChatGPT login. `codex -p openrouter` layers a profile file that swaps in OpenRouter. No config editing between uses. |
 | Custom model provider `openrouter` | Codex talks to OpenAI by default. OpenRouter exposes an OpenAI-compatible Responses API, so one provider block is enough. |
 | Paid model, no `:free` suffix | Free-tier slugs have small context windows and tight rate limits, which break long agent sessions. |
-| Local model catalog (`models.json`), loaded only by the `deepseek` profile | Codex has no built-in metadata for non-OpenAI models. The catalog gives it the context window and tool settings. A catalog replaces the bundled model list, so keeping it out of the default config leaves the normal GPT model list intact. |
+| Local model catalog (`models.json`), loaded only by the `openrouter` profile | Codex has no built-in metadata for non-OpenAI models. The catalog gives it the context window and tool settings. A catalog replaces the bundled model list, so keeping it out of the default config leaves the normal GPT model list intact. |
 | Built-in `web_search` disabled | Tavily replaces it, so there is one search path and one set of citations. |
 | Tavily through a CLI plus skills | The model runs `tvly` in the shell. No MCP server is needed. |
 
@@ -114,11 +114,11 @@ If an `export OPENAI_API_KEY=...` line is present (for example a placeholder add
 | You run | Provider | Credentials come from |
 |---|---|---|
 | `codex` (no profile) | OpenAI (built-in) | `~/.codex/auth.json`: ChatGPT login (free account) or an OpenAI API key |
-| `codex -p deepseek` | OpenRouter (custom) | `OPENROUTER_API_KEY` from the environment. `auth.json` is not used. |
+| `codex -p openrouter` | OpenRouter (custom) | `OPENROUTER_API_KEY` from the environment. `auth.json` is not used. |
 
 A profile layers `$CODEX_HOME/<name>.config.toml` on top of the base `config.toml` (`codex --help`: "Layer $CODEX_HOME/<name>.config.toml on top of the base user config"). It changes configuration only. It does not switch `auth.json`. That is why the OpenRouter provider block sets `env_key` and `requires_openai_auth = false`: those two lines are what keep the OpenRouter mode independent of the ChatGPT login.
 
-`--profile` applies to runtime commands only (`codex`, `exec`, `review`, `resume`, `fork`, `mcp`, `sandbox`, `debug prompt-input`, and a few others). `codex doctor` and `codex login` reject it. This was confirmed by running `codex -p deepseek doctor`, which printed an error listing the allowed commands.
+`--profile` applies to runtime commands only (`codex`, `exec`, `review`, `resume`, `fork`, `mcp`, `sandbox`, `debug prompt-input`, and a few others). `codex doctor` and `codex login` reject it. This was confirmed by running `codex -p openrouter doctor`, which printed an error listing the allowed commands.
 
 ### 6.2 Option A, default: free ChatGPT account
 
@@ -151,10 +151,10 @@ To sign out: `codex logout`. That removes the stored credentials, and the OpenRo
 
 ### 6.3 Option B: OpenRouter DeepSeek profile
 
-Create the profile file `~/.codex/deepseek.config.toml`. It holds everything specific to OpenRouter, including the model catalog:
+Create the profile file `~/.codex/openrouter.config.toml`. It holds everything specific to OpenRouter, including the model catalog:
 
 ```toml
-# ~/.codex/deepseek.config.toml    use with: codex -p deepseek
+# ~/.codex/openrouter.config.toml    use with: codex -p openrouter
 
 model_provider = "openrouter"
 model = "deepseek/deepseek-v4-flash"
@@ -188,9 +188,9 @@ OpenRouter's Responses API is stateless. It rejects requests with `store: true` 
 Run it:
 
 ```bash
-codex -p deepseek
-codex exec -p deepseek --skip-git-repo-check "Reply with the single word: ready"
-alias ds='codex -p deepseek'   # optional, add to ~/.bashrc
+codex -p openrouter
+codex exec -p openrouter --skip-git-repo-check "Reply with the single word: ready"
+alias ds='codex -p openrouter'   # optional, add to ~/.bashrc
 ```
 
 ### 6.4 Base `config.toml`: settings shared by both modes
@@ -232,14 +232,14 @@ enabled = true
 If your current `config.toml` already holds the OpenRouter settings (the layout this guide used before), split it:
 
 1. Back up: `cp ~/.codex/config.toml ~/.codex/config.toml.bak-$(date +%Y%m%d-%H%M%S)`.
-2. Move `model_provider`, `model`, `model_catalog_json`, `model_reasoning_effort` and the `[model_providers.openrouter]` table into `~/.codex/deepseek.config.toml` (section 6.3).
+2. Move `model_provider`, `model`, `model_catalog_json`, `model_reasoning_effort` and the `[model_providers.openrouter]` table into `~/.codex/openrouter.config.toml` (section 6.3).
 3. Leave the permissions, `web_search`, `[agents]` and `[projects.*]` entries in `config.toml` (section 6.4).
 4. Delete the legacy entries if present: `[model_providers.openrouter.path_maps]`, `[model_providers.openrouter.capabilities]`, `[model_providers.openrouter.defaults]` and `[features] multi_agent = false`. They are not needed with the Responses API.
 5. Check both modes (section 9).
 
 ## 7. Add the model catalog
 
-Create `~/.codex/models.json`. It is loaded by the `deepseek` profile only. One entry is enough. The second entry shows how to add another model.
+Create `~/.codex/models.json`. It is loaded by the `openrouter` profile only. One entry is enough. The second entry shows how to add another model.
 
 ```json
 {
@@ -290,7 +290,7 @@ Create `~/.codex/models.json`. It is loaded by the `deepseek` profile only. One 
 
 Field notes:
 
-- `slug` is what Codex sends as the `model` value. It must equal the OpenRouter slug and the `model` line in `deepseek.config.toml`.
+- `slug` is what Codex sends as the `model` value. It must equal the OpenRouter slug and the `model` line in `openrouter.config.toml`.
 - `context_window` and `max_context_window` come from the OpenRouter model page. Verify them yourself. A value larger than the real limit causes request errors late in a session.
 - `shell_type = "shell_command"` is how the model runs shell commands, which `tvly` needs.
 - `supports_parallel_tool_calls = false` is the conservative choice. Turn it on only after you test it.
@@ -298,7 +298,7 @@ Field notes:
 - `priority` orders the model picker. Higher appears first.
 - `base_instructions` replaces the OpenAI system prompt. Keep it short and neutral, or put project rules in `AGENTS.md` instead.
 
-To switch models, change `model` in `~/.codex/deepseek.config.toml` to another slug from the catalog, or pass `-m` on the command line.
+To switch models, change `model` in `~/.codex/openrouter.config.toml` to another slug from the catalog, or pass `-m` on the command line.
 
 ## 8. Install Tavily
 
@@ -427,10 +427,10 @@ tvly search "OpenRouter Responses API" --max-results 1 --json
 
 # 5. Each mode alone
 codex exec --skip-git-repo-check "Reply with the single word: ready"                 # free ChatGPT
-codex exec -p deepseek --skip-git-repo-check "Reply with the single word: ready"      # OpenRouter
+codex exec -p openrouter --skip-git-repo-check "Reply with the single word: ready"      # OpenRouter
 
 # 6. The whole chain on the OpenRouter profile: model -> shell -> Tavily
-codex exec -p deepseek --skip-git-repo-check \
+codex exec -p openrouter --skip-git-repo-check \
   "Run: tvly search 'OpenRouter Responses API' --max-results 1 --json and reply with only the title of the first result."
 ```
 
@@ -438,14 +438,14 @@ Step 6 passes when you see a `tvly search` command in the output, a JSON result,
 
 To confirm Codex passes the Tavily key to the shell tool, ask it to run `tvly --status`. The result should say `Authenticated via TAVILY_API_KEY`.
 
-After step 5, open <https://openrouter.ai/activity>. Only the `-p deepseek` run should appear there. If the default run also appears, a provider setting leaked into the base `config.toml`.
+After step 5, open <https://openrouter.ai/activity>. Only the `-p openrouter` run should appear there. If the default run also appears, a provider setting leaked into the base `config.toml`.
 
 Interactive use:
 
 ```bash
 cd <your-project>
 codex                # free ChatGPT account
-codex -p deepseek    # OpenRouter DeepSeek
+codex -p openrouter    # OpenRouter DeepSeek
 ```
 
 ## 10. Troubleshooting
@@ -453,15 +453,15 @@ codex -p deepseek    # OpenRouter DeepSeek
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Plain `codex` returns `401` from OpenAI | Stray `OPENAI_API_KEY` in the environment, or no ChatGPT login | Remove the export (section 5), open a new shell, run `codex login`, then `codex login status`. |
-| Plain `codex` goes to OpenRouter | `model_provider` is still set in the base `config.toml` | Move it to `deepseek.config.toml` (section 6.5). |
-| `codex -p deepseek` goes to OpenAI | Profile file missing or misnamed | The file must be `~/.codex/deepseek.config.toml`, next to `config.toml`. Check the spelling of the name passed to `-p`. |
-| `codex doctor -p deepseek` fails with "--profile only applies to runtime commands" | `doctor` and `login` do not accept profiles | Test the profile with `codex exec -p deepseek ...` instead. |
+| Plain `codex` goes to OpenRouter | `model_provider` is still set in the base `config.toml` | Move it to `openrouter.config.toml` (section 6.5). |
+| `codex -p openrouter` goes to OpenAI | Profile file missing or misnamed; a missing profile is silently ignored and falls back to base config | The file must be `~/.codex/openrouter.config.toml`, next to `config.toml`. Check the spelling of the name passed to `-p`. |
+| `codex doctor -p openrouter` fails with "--profile only applies to runtime commands" | `doctor` and `login` do not accept profiles | Test the profile with `codex exec -p openrouter ...` instead. |
 | `codex login` browser step does not complete in WSL | The callback does not reach WSL | Try `codex login --device-auth` (not tested here). |
-| `codex logout` and the OpenRouter profile | Logout removes ChatGPT credentials only | The `deepseek` profile still works, because it uses `OPENROUTER_API_KEY`. |
+| `codex logout` and the OpenRouter profile | Logout removes ChatGPT credentials only | The `openrouter` profile still works, because it uses `OPENROUTER_API_KEY`. |
 | Error about a missing environment variable | `OPENROUTER_API_KEY` is not set in the shell that started Codex | Run `source ~/.bashrc`, then start Codex again. Check section 5. |
 | `401` or "invalid key" | Wrong or revoked key, or extra spaces or quotes in the value | Create a new key. Re-run the `curl` check in section 9. |
 | `402` or "insufficient credits" | OpenRouter balance is empty or the key limit is reached | Add credits or raise the key limit. |
-| `404` or "model not found" | Slug typo, or the model was renamed | Copy the slug from the OpenRouter model page. Update both `deepseek.config.toml` and `models.json`. |
+| `404` or "model not found" | Slug typo, or the model was renamed | Copy the slug from the OpenRouter model page. Update both `openrouter.config.toml` and `models.json`. |
 | `400` mentioning `store` or `previous_response_id` | A client setting asks OpenRouter to keep state | OpenRouter's Responses API is stateless. Do not enable server-side storage for this provider. |
 | Warning about unknown model metadata | `model` is missing from the catalog or `model_catalog_json` does not resolve | Add the entry to `models.json`. Check the path and that the file is valid JSON (`python3 -m json.tool ~/.codex/models.json`). |
 | Context-length error late in a long session | Catalog `context_window` is larger than what the provider serves | Lower `context_window` and `max_context_window` to the provider's real limit. |
@@ -497,8 +497,8 @@ Older configs found online sometimes use `wire_api = "chat"`, a `path_maps` tabl
 ```
 ~/.codex/
 ├── config.toml            base settings shared by both modes: permissions, web_search off
-├── deepseek.config.toml   profile for `codex -p deepseek`: OpenRouter provider and model
-├── models.json            local model catalog (loaded by the deepseek profile only)
+├── openrouter.config.toml profile for `codex -p openrouter`: OpenRouter provider and model
+├── models.json            local model catalog (loaded by the openrouter profile only)
 ├── auth.json              ChatGPT login for the default mode (mode 600, not in any repo)
 ├── AGENTS.md              rules: when to use Tavily, citation and freshness rules
 ├── rules/

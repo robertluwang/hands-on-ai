@@ -76,7 +76,7 @@ Plain codex means my free ChatGPT login.
 
 20
 00:01:28,796 --> 00:01:36,390
-Codex dash p deepseek layers a profile file that swaps in OpenRouter — provider, model, catalog — without touching the login.
+Codex dash p openrouter layers a profile file that swaps in OpenRouter — provider, model, catalog — without touching the login.
 
 21
 00:01:36,390 --> 00:01:43,134
@@ -92,7 +92,7 @@ The sidebar runs my default ChatGPT account;
 
 24
 00:01:56,903 --> 00:02:00,412
-the paid lane is codex dash p deepseek in the terminal.
+the paid lane is codex dash p openrouter in the terminal.
 
 25
 00:02:00,412 --> 00:02:04,048

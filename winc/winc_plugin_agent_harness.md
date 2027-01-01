@@ -76,8 +76,8 @@ Putting multiple agents into one unified `ai-launchers` plugin lets you enable i
         "key": "codexDefaultProfile",
         "type": "choice",
         "title": "Codex default profile",
-        "options": ["deepseek", "default", "openrouter"],
-        "default": "deepseek"
+        "options": ["default", "openrouter"],
+        "default": "openrouter"
       },
       {
         "key": "claudeBinary",
@@ -97,7 +97,7 @@ Putting multiple agents into one unified `ai-launchers` plugin lets you enable i
         "key": "codexProfile",
         "type": "choice",
         "title": "Select Codex profile",
-        "options": ["deepseek", "default", "openrouter"],
+        "options": ["default", "openrouter"],
         "default": "${setting:codexDefaultProfile}"
       }
     ],
@@ -151,7 +151,7 @@ Putting multiple agents into one unified `ai-launchers` plugin lets you enable i
 }
 ```
 
-The `deepseek` profile name above must match a matching profile file in your Codex config (for example `~/.codex/deepseek.config.toml`, loaded by `codex --profile deepseek`). Adjust the profile names to the ones you actually use.
+The `openrouter` profile name above must match a real profile file in your Codex config (`~/.codex/openrouter.config.toml`, loaded by `codex --profile openrouter`). The `default` profile reads the base `~/.codex/config.toml` and needs no file; a missing profile file is silently ignored and falls back to the base config. Adjust the profile names to the ones you actually use.
 
 ### `README.md`
 
@@ -266,8 +266,8 @@ Folder: `~/Library/Application Support/winc/plugins/codex-launcher/` (same globa
         "key": "defaultProfile",
         "type": "choice",
         "title": "Default profile",
-        "options": ["deepseek", "default", "openrouter"],
-        "default": "deepseek"
+        "options": ["default", "openrouter"],
+        "default": "openrouter"
       }
     ],
     "inputs": [
@@ -275,7 +275,7 @@ Folder: `~/Library/Application Support/winc/plugins/codex-launcher/` (same globa
         "key": "profile",
         "type": "choice",
         "title": "Select Codex profile",
-        "options": ["deepseek", "default", "openrouter"],
+        "options": ["default", "openrouter"],
         "default": "${setting:defaultProfile}"
       }
     ],
@@ -317,4 +317,4 @@ Differences from `ai-launchers`:
 - **`"command" isn't a single program call`** → Remove `"shell": true` from `commands` and keep `"permissions": ["process"]` at top level.
 - **`Couldn't start "/bin/bash": ... os error 2`** → Change `"cwd": "${workspaceFolder}"` to `"cwd": "."`.
 - **`codex: command not found` on GUI launch** → Set the agent's binary path setting to an executable wrapper script that sets `PATH`.
-- **Profile not found / unexpected model** → The `options` and `default` values in `settings` and `inputs` must match the actual profile file names in `~/.codex/<profile>.config.toml`.
+- **Unexpected model** → The `options` and `default` values in `settings` and `inputs` must match the actual profile file names in `~/.codex/<profile>.config.toml`. A missing profile file is silently ignored and falls back to the base config (`default`).

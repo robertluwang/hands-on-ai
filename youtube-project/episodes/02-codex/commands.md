@@ -37,10 +37,10 @@ codex --version
 codex doctor
 codex login            # free ChatGPT account, default lane
 codex                  # free lane
-codex -p deepseek      # paid OpenRouter lane
+codex -p openrouter   # paid OpenRouter lane
 ```
 
-`~/.codex/deepseek.config.toml`:
+`~/.codex/openrouter.config.toml`:
 
 ```toml
 model_provider = "openrouter"
@@ -67,7 +67,7 @@ private env file (`chmod 600`), never in config or repos.
   Only the desktop app is native Win11 with Windows-home config.
 - My rule from Win11 testing: all agents go through the Remote WSL
   extension — no config on Win11 native PowerShell.
-- Sidebar: default ChatGPT account. Paid lane: `codex -p deepseek`
+- Sidebar: default ChatGPT account. Paid lane: `codex -p openrouter`
   in the terminal.
 - Save open files before prompting; review diffs in Source Control.
 

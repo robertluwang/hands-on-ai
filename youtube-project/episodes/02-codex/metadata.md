@@ -35,7 +35,7 @@ desktop app is native on Windows 11, with config in my Windows home.
 The terminal and VS Code both run inside WSL2 — I install the Codex
 extension in the Remote-WSL window, so the plugin shares the same
 ~/.codex config as the terminal. The sidebar runs my default account;
-the paid lane is `codex -p deepseek` in the terminal. My rule: all
+the paid lane is `codex -p openrouter` in the terminal. My rule: all
 agents through Remote WSL, nothing configured in native PowerShell.
 
 The free plan, honestly: OpenAI's pricing page (25 Dec 2026) lists Free

@@ -13,8 +13,8 @@
 - Desktop Win11 tested 2026-12-21: free login, OpenRouter provider in
   config.toml, models.json picker (DeepSeek V4 Pro/Flash), restart fix,
   activity-page verification. Tavily replacement on desktop untested.
-- TUI WSL2 tested Dec 2026: default free login; `-p deepseek` profile
-  layers ~/.codex/deepseek.config.toml; base config provider-neutral;
+- TUI WSL2 tested Dec 2026: default free login; `-p openrouter` profile
+  layers ~/.codex/openrouter.config.toml; base config provider-neutral;
   Tavily CLI + skills; whole chain verified.
 - VS Code: official extension openai.chatgpt reads ~/.codex/config.toml;
   named profiles are separate ~/.codex/<name>.config.toml files; sidebar

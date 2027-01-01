@@ -172,10 +172,11 @@ Installed CLI agents on this machine (all in `~/.local/bin` except OpenCode):
 
 - **Model/thinking/mode dropdowns** beside **Send** come from what the selected ACP agent reports. The plugin only remembers the choice per agent in `~/.cache/winc-agent/state.json`; it does not define model lists.
 - **API keys**: the plugin never stores keys. The three key-file settings point to files containing only a key; at agent start it passes `ANTHROPIC_API_KEY` (Claude Code), `CODEX_API_KEY` (Codex), or `GEMINI_API_KEY` (Gemini CLI) to the agent process. With no Claude key file, `ANTHROPIC_API_KEY` is set empty on purpose so a stray environment key is not used. None of these settings are currently configured (`pluginSettings` absent from `state.json`).
-- **OpenRouter is not a `winc.agent` provider.** To use OpenRouter with Codex, configure the Codex CLI itself. On this machine Codex has `~/.codex/deepseek.config.toml` (renamed from the old `deekseek` typo) which selects `model_provider = "openrouter"`, `model = "deepseek/deepseek-v4-flash"`, `env_key = "OPENROUTER_API_KEY"`. Launch it as:
+- **OpenRouter is not a `winc.agent` provider.** To use OpenRouter with Codex, configure the Codex CLI itself. On this machine Codex has `~/.codex/openrouter.config.toml` which selects `model_provider = "openrouter"`, `model = "deepseek/deepseek-v4-flash"`, `env_key = "OPENROUTER_API_KEY"`. Launch it as:
   ```bash
-  codex --profile deepseek     # loads ~/.codex/deepseek.config.toml
+  codex --profile openrouter     # loads ~/.codex/openrouter.config.toml
   ```
+  The `default` profile needs no file: `codex --profile default` reads `~/.codex/config.toml`, and a missing profile file falls back to the base config without an error.
   `OPENROUTER_API_KEY` is exported in `~/.bashrc` (and `~/.config/secrets/ai.env` is sourced there).
 - Other CLIs keep their own provider config (`~/.config/opencode/`, `~/.claude/settings.json` using `apiKeyHelper` + `OPENROUTER_API_KEY`, `~/.grok`/`~/.grok-openrouter`, etc.). `winc.agent` simply inherits what those programs do.
 
@@ -252,7 +253,7 @@ Use the integrated terminal for interactive/autonomous CLI sessions and tests:
 
 Two local practice variants exist, and **only one should be enabled at a time** to avoid duplicate toolbar buttons:
 
-- `ai-launchers/plugin.json` — **enabled**; one unified plugin with Codex, Claude Code, and OpenCode buttons. Uses `["deepseek", "default", "openrouter"]` for the Codex profile and runs `${setting:codexBinary} --profile ${input:profile}`.
+- `ai-launchers/plugin.json` — **enabled**; one unified plugin with Codex, Claude Code, and OpenCode buttons. Uses `["default", "openrouter"]` for the Codex profile (default `openrouter`) and runs `${setting:codexBinary} --profile ${input:profile}`.
 - `codex-launcher/plugin.json` — **disabled**; the per-agent example with a single Codex button and the same profile choices. Enable it only if you turn `ai-launchers` off.
 - Neither plugin registers any keyboard shortcut. They only add toolbar buttons (Codex / Claude / OpenCode for `ai-launchers`; Codex for `codex-launcher`). Their only permission is `process`; commands use `"cwd": "."` and `"in": "terminal"`.
 - They are local dev plugins (not in the registry) and validate cleanly (`winc plugin check "<path>"` → 0 errors, 0 warnings).
@@ -331,7 +332,7 @@ Declarative plugins contribute `settings`, `inputs`, `commands`, `buttons`, `men
 | --- | --- |
 | `winc: command not found` | Use `/Applications/winc.app/Contents/MacOS/winc` or install shell command from Winc; `PATH` additions in `~/.bashrc` are not read by Dock launches |
 | Agent fails to start with "command not found" after Dock launch | Start Winc from terminal (`winc .`) or use a wrapper script in `~/.winc/`; ensure required adapter exists in `~/.cache/winc-agent/agents/` |
-| `codex --profile deepseek` fails / wrong model | Real profile file is `~/.codex/deepseek.config.toml`; use `codex --profile deepseek` (old `deekseek` spelling was renamed) |
+| `codex --profile openrouter` shows wrong model | Real profile file is `~/.codex/openrouter.config.toml`; use `codex --profile openrouter`. A missing profile file is silently ignored and falls back to the base config |
 | `winc.agent` panel missing | Plugin must be enabled in `config.json` → `plugins.active` and approved in `state.json`; check Settings → Plugins; restart/open a folder |
 | Agent can't use API billing | Configure key-file setting in `winc.agent` (single line key file) or sign in via agent's own terminal method |
 | MCP server not working | Check `~/.config/winc-agent/mcp.json`; view MCP servers in panel; changes apply to new chats, use **Reconnect** on the open chat |
