@@ -1,5 +1,7 @@
 # AI Agent Launchers — Winc Plugin Design
 
+https://github.com/robertluwang/winc-plugins
+
 ## Why this plugin
 
 Winc has two existing agent-related plugins, but both have limitations:
